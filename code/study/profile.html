@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 基本元信息 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SINC-线虫学网站，提供线虫分类、鉴定和研究资源">
+    <meta name="keywords" content="线虫,分类学,生物学,SINC,ShanYang,线虫鉴定,个人资料">
+    <meta name="theme-color" content="#6fcf7c">
+    <title>个人资料 - 沈阳国际线虫标本保藏中心</title>
+    
+    <!-- 样式表和字体资源 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 预加载Google字体以提高性能 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 语言切换动画样式 */
+        #language-selector {
+            padding: 8px 12px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 6px;
+            background-color: transparent;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #language-selector:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #language-selector:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        #language-selector option {
+            background-color: #fff;
+            color: var(--text-dark);
+            padding: 10px;
+        }
+        
+        /* 添加选项切换动画 */
+        @keyframes selectFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #language-selector option {
+            animation: selectFade 0.2s ease-out;
+        }
+        
+        /* 个人资料页面样式 */
+        .profile-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .profile-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .profile-header h1 {
+            font-size: 32px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        /* 个人信息区域 */
+        .profile-info {
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .profile-info {
+                flex-direction: column;
+            }
+        }
+        
+        /* 左侧头像区域 */
+        .profile-avatar-section {
+            flex: 0 0 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .avatar-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(76, 175, 80, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        #profile-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .avatar-container:hover .avatar-overlay {
+            opacity: 1;
+        }
+        
+        .avatar-overlay-text {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .avatar-upload-btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .avatar-upload-btn i {
+            margin-right: 8px;
+        }
+        
+        .avatar-upload-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        /* 右侧个人信息 */
+        .profile-details {
+            flex: 1;
+        }
+        
+        .profile-form-group {
+            margin-bottom: 20px;
+        }
+        
+        .profile-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        .profile-form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .profile-form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        .profile-form-control:disabled {
+            background-color: rgba(0, 0, 0, 0.05);
+            cursor: not-allowed;
+        }
+        
+        .profile-save-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-save-btn i {
+            margin-right: 8px;
+        }
+        
+        .profile-save-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        /* 隐藏文件上传控件 */
+        #avatar-upload {
+            position: absolute;
+            width: 0.1px;
+            height: 0.1px;
+            opacity: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部：使用占位符加载公共导航组件 -->
+    <div id="header-placeholder"></div>
+
+    <!-- 主要内容区域 -->
+    <main>
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>个人资料</h1>
+            </div>
+            
+            <div class="profile-info">
+                <!-- 左侧头像区域 -->
+                <div class="profile-avatar-section">
+                    <div class="avatar-container">
+                        <img id="profile-avatar" src="images/default-avatar.png" alt="用户头像">
+                        <div class="avatar-overlay">
+                            <div class="avatar-overlay-text">
+                                <i class="fas fa-camera"></i><br>
+                                点击更改头像
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <label for="avatar-upload" class="avatar-upload-btn">
+                        <i class="fas fa-upload"></i>
+                        上传头像
+                    </label>
+                    <input type="file" id="avatar-upload" accept="image/*">
+                </div>
+                
+                <!-- 右侧个人信息 -->
+                <div class="profile-details">
+                    <div class="profile-form-group">
+                        <label for="username">用户名</label>
+                        <input type="text" id="username" class="profile-form-control" value="当前用户" disabled>
+                    </div>
+                    
+                    <div class="profile-form-group">
+                        <label for="email">电子邮箱</label>
+                        <input type="email" id="email" class="profile-form-control" value="user@example.com">
+                    </div>
+                    
+                    <div class="profile-form-group">
+                        <label for="phone">手机号码</label>
+                        <input type="tel" id="phone" class="profile-form-control" placeholder="请输入手机号码">
+                    </div>
+                    
+                    <div class="profile-form-group">
+                        <label for="bio">个人简介</label>
+                        <textarea id="bio" class="profile-form-control" rows="4" placeholder="请简单介绍一下自己..."></textarea>
+                    </div>
+                    
+                    <button class="profile-save-btn">
+                        <i class="fas fa-save"></i>
+                        保存修改
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚：使用占位符加载公共页脚组件 -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript文件 -->
+    <script src="js/resource-paths.js"></script>
+    <script src="js/components-loader.js"></script>
+    <script>
+        // 页面特定的语言翻译函数
+        function updateProfilePageLanguage(language) {
+            console.log('更新个人资料页面语言:', language);
+            
+            const translations = {
+                cn: {
+                    title: '个人资料',
+                    username: '用户名',
+                    email: '电子邮箱',
+                    phone: '手机号码',
+                    bio: '个人简介',
+                    save: '保存修改',
+                    uploadAvatar: '上传头像',
+                    changeAvatar: '点击更改头像',
+                    emailPlaceholder: '请输入您的邮箱',
+                    phonePlaceholder: '请输入手机号码',
+                    bioPlaceholder: '请简单介绍一下自己...'
+                },
+                en: {
+                    title: 'Profile',
+                    username: 'Username',
+                    email: 'Email',
+                    phone: 'Phone',
+                    bio: 'Bio',
+                    save: 'Save Changes',
+                    uploadAvatar: 'Upload Avatar',
+                    changeAvatar: 'Click to change avatar',
+                    emailPlaceholder: 'Please enter your email',
+                    phonePlaceholder: 'Please enter your phone number',
+                    bioPlaceholder: 'Please introduce yourself briefly...'
+                }
+            };
+            
+            const texts = translations[language] || translations.cn;
+            
+            try {
+                // 更新页面标题
+                document.title = texts.title + (language === 'cn' ? ' - 沈阳国际线虫标本保藏中心' : ' - ShanYang International Nematode Collection');
+                
+                // 更新页面元素
+                const profileTitle = document.querySelector('.profile-header h1');
+                if (profileTitle) profileTitle.textContent = texts.title;
+                
+                // 更新表单标签
+                const usernameLabel = document.querySelector('label[for="username"]');
+                const emailLabel = document.querySelector('label[for="email"]');
+                const phoneLabel = document.querySelector('label[for="phone"]');
+                const bioLabel = document.querySelector('label[for="bio"]');
+                
+                if (usernameLabel) usernameLabel.textContent = texts.username;
+                if (emailLabel) emailLabel.textContent = texts.email;
+                if (phoneLabel) phoneLabel.textContent = texts.phone;
+                if (bioLabel) bioLabel.textContent = texts.bio;
+                
+                // 更新按钮和占位符
+                const saveBtn = document.querySelector('.profile-save-btn');
+                const uploadBtn = document.querySelector('.avatar-upload-btn');
+                const overlayText = document.querySelector('.avatar-overlay-text');
+                
+                if (saveBtn) {
+                    saveBtn.innerHTML = `<i class="fas fa-save"></i> ${texts.save}`;
+                }
+                if (uploadBtn) {
+                    uploadBtn.innerHTML = `<i class="fas fa-upload"></i> ${texts.uploadAvatar}`;
+                }
+                if (overlayText) {
+                    overlayText.innerHTML = `<i class="fas fa-camera"></i><br>${texts.changeAvatar}`;
+                }
+                
+                // 更新输入框占位符
+                const emailInput = document.getElementById('email');
+                const phoneInput = document.getElementById('phone');
+                const bioInput = document.getElementById('bio');
+                
+                if (emailInput) emailInput.placeholder = texts.emailPlaceholder;
+                if (phoneInput) phoneInput.placeholder = texts.phonePlaceholder;
+                if (bioInput) bioInput.placeholder = texts.bioPlaceholder;
+                
+                console.log('个人资料页面语言已更新为:', language);
+            } catch (error) {
+                console.error('更新个人资料页面语言失败:', error);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换处理
+            const languageSelector = document.getElementById('language-selector');
+            
+            // 页面加载时检查本地存储中的语言偏好
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'cn';
+            console.log('检测到语言设置:', savedLanguage);
+            
+            // 设置选择器的值为保存的语言
+            if (languageSelector) {
+                languageSelector.value = savedLanguage;
+                console.log('语言选择器已设置为:', savedLanguage);
+            } else {
+                console.warn('未找到语言选择器元素');
+            }
+            
+            // 设置一个函数，用于处理所有语言更新
+            const updateAllLanguageContent = function(language) {
+                console.log('正在更新所有语言内容为:', language);
+                
+                // 更新导航文本 - 使用全局函数
+                if (window.updateNavLanguage && typeof window.updateNavLanguage === 'function') {
+                    window.updateNavLanguage(language);
+                } else {
+                    console.warn('updateNavLanguage函数不可用，可能组件加载器尚未完全初始化');
+                }
+                
+                // 更新页面特定内容
+                updateProfilePageLanguage(language);
+                
+                // 更新页脚文本
+                if (window.updateFooterText && typeof window.updateFooterText === 'function') {
+                    window.updateFooterText();
+                }
+            };
+            
+            // 页面加载时应用语言设置（延迟调用确保组件完全加载）
+            setTimeout(function() {
+                updateAllLanguageContent(savedLanguage);
+            }, 100);
+            
+            // 添加语言选择器变化事件监听
+            if (languageSelector) {
+                languageSelector.addEventListener('change', function(e) {
+                    const selectedLanguage = e.target.value;
+                    console.log('语言已切换为:', selectedLanguage);
+                    
+                    // 保存所选语言到本地存储
+                    localStorage.setItem('preferredLanguage', selectedLanguage);
+                    
+                    // 添加切换动画效果
+                    document.body.classList.add('language-changing');
+                    setTimeout(() => {
+                        document.body.classList.remove('language-changing');
+                    }, 800);
+                    
+                    // 更新所有语言内容
+                    updateAllLanguageContent(selectedLanguage);
+                });
+            }
+            
+            // 点击头像容器也触发文件上传
+            const avatarContainer = document.querySelector('.avatar-container');
+            const avatarUpload = document.getElementById('avatar-upload');
+            
+            if (avatarContainer && avatarUpload) {
+                avatarContainer.addEventListener('click', function() {
+                    avatarUpload.click();
+                });
+            }
+            
+            // 表单提交处理
+            const profileForm = document.querySelector('.profile-save-btn');
+            
+            if (profileForm) {
+                profileForm.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 收集表单数据
+                    const email = document.getElementById('email').value;
+                    const phone = document.getElementById('phone').value;
+                    const bio = document.getElementById('bio').value;
+                    
+                    // 保存数据到本地存储
+                    try {
+                        const userData = {
+                            email: email,
+                            phone: phone,
+                            bio: bio,
+                            lastUpdated: new Date().toISOString()
+                        };
+                        
+                        localStorage.setItem('userData', JSON.stringify(userData));
+                        alert(savedLanguage === 'cn' ? '个人资料已保存成功！' : 'Profile saved successfully!');
+                    } catch (error) {
+                        console.error('保存个人资料时出错:', error);
+                        alert(savedLanguage === 'cn' ? '保存个人资料时出现错误，请重试' : 'Error saving profile, please try again');
+                    }
+                });
+            }
+            
+            // 加载保存的个人资料数据
+            try {
+                const savedUserData = localStorage.getItem('userData');
+                if (savedUserData) {
+                    const userData = JSON.parse(savedUserData);
+                    
+                    // 填充表单
+                    if (userData.email) document.getElementById('email').value = userData.email;
+                    if (userData.phone) document.getElementById('phone').value = userData.phone;
+                    if (userData.bio) document.getElementById('bio').value = userData.bio;
+                }
+            } catch (error) {
+                console.error('加载个人资料时出错:', error);
+            }
+            
+            // 加载用户名
+            const username = localStorage.getItem('username') || '当前用户';
+            document.getElementById('username').value = username;
+        });
+    </script>
+    <!-- 添加模拟登录脚本，用于测试 -->
+    <script src="js/login-simulation.js"></script>
+    <!-- 添加用户头像修复脚本 -->
+    <script src="js/avatar-fix.js"></script>
+    <!-- 添加个人资料头像上传脚本 -->
+    <script src="js/profile-avatar.js"></script>
+</body>
+</html> 

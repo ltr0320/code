@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- 背景圆形 -->
+  <circle cx="100" cy="100" r="100" fill="#6fcf7c" />
+  
+  <!-- 用户头部 -->
+  <circle cx="100" cy="80" r="40" fill="#ffffff" />
+  
+  <!-- 用户身体 -->
+  <path d="M 40 190 C 40 130 160 130 160 190" fill="#ffffff" />
+</svg> 

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 基本元信息 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SINC-线虫学网站，提供线虫分类、鉴定和研究资源">
+    <meta name="keywords" content="线虫,分类学,生物学,SINC,ShanYang,线虫鉴定,智能鉴定">
+    <meta name="theme-color" content="#6fcf7c">
+    <title>智能鉴定 - 沈阳国际线虫标本保藏中心</title>
+    
+    <!-- 样式表和字体资源 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 预加载Google字体以提高性能 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 语言切换动画样式 */
+        #language-selector {
+            padding: 8px 12px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 6px;
+            background-color: transparent;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #language-selector:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #language-selector:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        #language-selector option {
+            background-color: #fff;
+            color: var(--text-dark);
+            padding: 10px;
+        }
+        
+        /* 添加选项切换动画 */
+        @keyframes selectFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #language-selector option {
+            animation: selectFade 0.2s ease-out;
+        }
+        
+        /* 智能鉴定页面样式 */
+        .identification-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .identification-header {
+            margin-bottom: 50px;
+        }
+        
+        .identification-header h1 {
+            font-size: 36px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .identification-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        .identification-header p {
+            color: var(--text-medium);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+        
+        .identification-options {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .identification-option {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            padding: 30px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .identification-option:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .option-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(76, 175, 80, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .identification-option:hover .option-icon {
+            background-color: rgba(76, 175, 80, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .option-icon i {
+            font-size: 36px;
+            color: var(--primary-color);
+        }
+        
+        .option-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        
+        .option-description {
+            color: var(--text-medium);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        
+        .option-button {
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            width: 100%;
+        }
+        
+        .option-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        .option-button i {
+            margin-right: 8px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .identification-container {
+                margin: 40px 20px;
+                padding: 30px 20px;
+            }
+            
+            .identification-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .identification-option {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .identification-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .identification-option:nth-child(1) {
+            animation: fadeIn 0.5s ease-out 0.1s both;
+        }
+        
+        .identification-option:nth-child(2) {
+            animation: fadeIn 0.5s ease-out 0.2s both;
+        }
+        
+        /* 用户菜单样式增强 */
+        .user-avatar {
+            position: relative;
+            cursor: pointer;
+            display: block;
+            margin-left: 20px;
+            z-index: 99;
+        }
+        
+        .user-avatar img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: block;
+        }
+        
+        .user-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 10px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            z-index: 100;
+            animation: scale-in 0.2s ease-out;
+            display: none;
+            min-width: 180px;
+            overflow: hidden;
+        }
+        
+        .user-menu.active {
+            display: block;
+        }
+        
+        .user-menu:before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 15px;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            transform: rotate(45deg);
+            box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .user-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .user-menu li {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition-fast);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-menu li:last-child {
+            border-bottom: none;
+        }
+        
+        .user-menu li:hover {
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .user-menu li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* 兼容性增强 */
+        @keyframes scale-in {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部：使用占位符加载公共导航组件 -->
+    <div id="header-placeholder"></div>
+
+    <!-- 主要内容区域 -->
+    <main>
+        <div class="identification-container">
+            <div class="identification-header">
+                <h1>智能鉴定</h1>
+                <p>利用先进的人工智能技术和专业的分类学知识，快速准确地鉴定线虫样本。选择下方的鉴定方式，开始您的线虫鉴定之旅。</p>
+            </div>
+            
+            <div class="identification-options">
+                <div class="identification-option">
+                    <div class="option-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2 class="option-title">AI交互鉴定</h2>
+                    <p class="option-description">通过人工智能对话系统，上传线虫的相关信息并进行实时交互式鉴定。AI会根据您提供的特征信息，给出准确的鉴定结果和详细解释。</p>
+                    <a href="#" class="option-button">
+                        <i class="fas fa-comment-dots"></i>
+                        开始AI交互鉴定
+                    </a>
+                </div>
+                
+                <div class="identification-option">
+                    <div class="option-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h2 class="option-title">高级分类鉴定</h2>
+                    <p class="option-description">通过专业的分类学特征分析，逐步筛选线虫的形态特征，系统将引导您完成完整鉴定过程，适合有一定专业知识的用户。</p>
+                    <a href="advanced-identification.html" class="option-button">
+                        <i class="fas fa-sitemap"></i>
+                        开始分类鉴定
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 添加页脚信息：使用占位符加载公共页脚组件 -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript文件 -->
+    <script src="js/components-loader.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换处理
+            const languageSelector = document.getElementById('language-selector');
+            
+            // 页面加载时检查本地存储中的语言偏好
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'cn';
+            
+            // 设置选择器的值为保存的语言
+            languageSelector.value = savedLanguage;
+            
+            // 加载页面时应用保存的语言设置
+            updatePageLanguage(savedLanguage);
+            
+            languageSelector.addEventListener('change', function(e) {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const selectedLanguage = e.target.value;
+                
+                // 保存所选语言到本地存储
+                localStorage.setItem('preferredLanguage', selectedLanguage);
+                
+                // 添加切换动画效果
+                selectedOption.style.animation = 'none';
+                setTimeout(() => {
+                    selectedOption.style.animation = 'selectFade 0.2s ease-out';
+                }, 0);
+                
+                // 更新页面文本
+                updatePageLanguage(selectedLanguage);
+            });
+            
+            // 用户菜单功能初始化 - 完整实现
+            const userAvatar = document.querySelector('.user-avatar');
+            const userMenu = document.querySelector('.user-menu');
+            
+            // 确保userAvatar和userMenu存在
+            if (userAvatar && userMenu) {
+                // 添加头像点击事件
+                userAvatar.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    userMenu.classList.toggle('active');
+                });
+                
+                // 点击页面其他区域关闭用户菜单
+                document.addEventListener('click', function() {
+                    userMenu.classList.remove('active');
+                });
+                
+                // 初始化用户菜单项功能
+                const userMenuItems = userMenu.querySelectorAll('li');
+                if (userMenuItems && userMenuItems.length >= 2) {
+                    // 个人资料按钮
+                    userMenuItems[0].addEventListener('click', function() {
+                        // 跳转到个人资料页面
+                        window.location.href = 'profile.html';
+                        console.log('点击了个人资料菜单项');
+                    });
+                    
+                    // 退出登录按钮
+                    userMenuItems[1].addEventListener('click', function() {
+                        // 处理登出操作
+                        try {
+                            // 清除用户登录状态
+                            localStorage.removeItem('userLoggedIn');
+                            localStorage.removeItem('userToken');
+                            
+                            // 显示退出成功的消息
+                            alert('您已成功退出登录');
+                            
+                            // 重定向到首页
+                            window.location.href = 'index.html';
+                        } catch (e) {
+                            console.error('退出登录失败:', e);
+                            alert('退出登录时出现错误，请重试');
+                        }
+                        console.log('点击了退出登录菜单项');
+                    });
+                }
+            }
+            
+            function updatePageLanguage(language) {
+                const translations = {
+                    cn: {
+                        title: '智能鉴定 - 沈阳国际线虫标本保藏中心',
+                        nav: {
+                            home: '首页',
+                            taxonomy: '分类/索引',
+                            identification: '智能鉴定',
+                            help: '帮助'
+                        },
+                        identification: {
+                            header: '智能鉴定',
+                            description: '利用先进的人工智能技术和专业的分类学知识，快速准确地鉴定线虫样本。选择下方的鉴定方式，开始您的线虫鉴定之旅。',
+                            aiOption: {
+                                title: 'AI交互鉴定',
+                                description: '通过人工智能对话系统，上传线虫图像并进行实时交互式鉴定。AI会根据您提供的信息和图像特征，给出准确的鉴定结果和详细解释。',
+                                button: '开始AI交互鉴定'
+                            },
+                            advancedOption: {
+                                title: '高级分级鉴定',
+                                description: '通过专业的分类学特征分析，逐步筛选线虫的形态特征，系统将引导您完成从门到种的完整鉴定过程，适合有一定专业知识的用户。',
+                                button: '开始分级鉴定'
+                            }
+                        },
+                        loginBtn: '登录',
+                        footer: {
+                            line1: '© 2025 沈阳农业大学植物保护学院',
+                            line2: '© 2025 沈阳国际线虫标本保藏中心 (SINC)'
+                        }
+                    },
+                    en: {
+                        title: 'Smart Identification - ShanYang International Nematode Collection',
+                        nav: {
+                            home: 'Home',
+                            taxonomy: 'Taxonomy/Index',
+                            identification: 'Smart ID',
+                            help: 'Help'
+                        },
+                        identification: {
+                            header: 'Smart Identification',
+                            description: 'Utilize advanced artificial intelligence technology and professional taxonomic knowledge to quickly and accurately identify nematode samples. Choose an identification method below to begin your nematode identification journey.',
+                            aiOption: {
+                                title: 'AI Interactive Identification',
+                                description: 'Through an AI dialogue system, upload nematode images and conduct real-time interactive identification. AI will provide accurate identification results and detailed explanations based on the information and image features you provide.',
+                                button: 'Start AI Interactive ID'
+                            },
+                            advancedOption: {
+                                title: 'Advanced Hierarchical Identification',
+                                description: 'Through professional taxonomic feature analysis, gradually filter nematode morphological characteristics. The system will guide you through the complete identification process from phylum to species, suitable for users with certain professional knowledge.',
+                                button: 'Start Hierarchical ID'
+                            }
+                        },
+                        loginBtn: 'Login',
+                        footer: {
+                            line1: '© 2025 Shenyang Agricultural University, College of Plant Protection',
+                            line2: '© 2025 ShanYang International Nematode Collection (SINC)'
+                        }
+                    }
+                };
+                
+                const texts = translations[language];
+                
+                // 更新标题
+                document.title = texts.title;
+                
+                // 更新导航菜单
+                document.querySelector('a[href="index.html"]').innerHTML = `<i class="fas fa-home"></i> ${texts.nav.home}`;
+                document.querySelector('a[href="taxonomy.html"]').innerHTML = `<i class="fas fa-list-ul"></i> ${texts.nav.taxonomy}`;
+                document.querySelector('a[href="identification.html"]').innerHTML = `<i class="fas fa-microscope"></i> ${texts.nav.identification}`;
+                document.querySelector('a[href="help.html"].nav-item').innerHTML = `<i class="fas fa-question-circle"></i> ${texts.nav.help}`;
+                
+                // 更新登录按钮
+                document.querySelector('.login-btn').textContent = texts.loginBtn;
+                
+                // 更新鉴定页面内容
+                document.querySelector('.identification-header h1').textContent = texts.identification.header;
+                document.querySelector('.identification-header p').textContent = texts.identification.description;
+                
+                // 更新AI交互鉴定选项
+                const aiOption = document.querySelector('.identification-option:nth-child(1)');
+                aiOption.querySelector('.option-title').textContent = texts.identification.aiOption.title;
+                aiOption.querySelector('.option-description').textContent = texts.identification.aiOption.description;
+                aiOption.querySelector('.option-button').innerHTML = `<i class="fas fa-comment-dots"></i> ${texts.identification.aiOption.button}`;
+                
+                // 更新高级分级鉴定选项
+                const advancedOption = document.querySelector('.identification-option:nth-child(2)');
+                advancedOption.querySelector('.option-title').textContent = texts.identification.advancedOption.title;
+                advancedOption.querySelector('.option-description').textContent = texts.identification.advancedOption.description;
+                advancedOption.querySelector('.option-button').innerHTML = `<i class="fas fa-sitemap"></i> ${texts.identification.advancedOption.button}`;
+                
+                // 更新页脚
+                const footerParagraphs = document.querySelectorAll('.footer-content p');
+                footerParagraphs[0].textContent = texts.footer.line1;
+                footerParagraphs[1].textContent = texts.footer.line2;
+            }
+            
+            // 将updatePageLanguage函数暴露给全局，以便components-loader.js可以调用
+            window.updatePageLanguage = updatePageLanguage;
+            
+            // 页面加载完成后立即设置正确的语言
+            try {
+                // 获取保存的语言设置
+                const savedLanguage = localStorage.getItem('preferredLanguage') || 'cn';
+                console.log('页面加载时检测到的语言设置:', savedLanguage);
+                
+                // 立即应用语言设置
+                updatePageLanguage(savedLanguage);
+                
+                // 更新语言选择器的值
+                const languageSelector = document.getElementById('language-selector');
+                if (languageSelector) {
+                    languageSelector.value = savedLanguage;
+                    console.log('已设置语言选择器为:', savedLanguage);
+                }
+            } catch (error) {
+                console.error('初始化页面语言设置时出错:', error);
+            }
+        });
+    </script>
+    <!-- 添加模拟登录脚本，用于测试 -->
+    <script src="js/login-simulation.js"></script>
+    <!-- 添加用户头像修复脚本 -->
+    <script src="js/avatar-fix.js"></script>
+</body>
+</html> 

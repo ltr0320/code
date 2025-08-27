@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 沈阳国际线虫标本保藏中心</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 在注册页面强制隐藏登录按钮和用户头像 */
+        #login-btn, .login-btn, .user-avatar {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        
+        /* 语言切换动画样式 */
+        #language-selector {
+            padding: 8px 12px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 6px;
+            background-color: transparent;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #language-selector:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #language-selector:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        #language-selector option {
+            background-color: #fff;
+            color: var(--text-dark);
+            padding: 10px;
+        }
+        
+        /* 添加选项切换动画 */
+        @keyframes selectFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #language-selector option {
+            animation: selectFade 0.2s ease-out;
+        }
+        
+        .register-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 35px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .register-header h1 {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .register-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        .register-header p {
+            color: var(--text-medium);
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        .form-group .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            padding-left: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-group .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        .form-group .form-icon {
+            position: absolute;
+            left: 12px;
+            top: 39px;
+            color: #888;
+            font-size: 16px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 39px;
+            color: #888;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .form-group .error-message {
+            color: #e53935;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .register-button {
+            width: 100%;
+            padding: 13px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .register-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        .register-button:active {
+            transform: translateY(0);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+            color: var(--text-medium);
+        }
+        
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .login-link a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .password-requirements {
+            background-color: rgba(240, 240, 240, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .password-requirements h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .requirement-item {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            color: var(--text-medium);
+        }
+        
+        .requirement-item i {
+            margin-right: 8px;
+            font-size: 12px;
+        }
+        
+        .requirement-item.valid {
+            color: var(--primary-color);
+        }
+        
+        .requirement-item.invalid {
+            color: #e53935;
+        }
+        
+        .requirement-item i.fa-check-circle {
+            color: var(--primary-color);
+        }
+        
+        .requirement-item i.fa-times-circle {
+            color: #e53935;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .form-check input {
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .register-container {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部：使用占位符加载公共导航组件 -->
+    <div id="header-placeholder"></div>
+
+    <!-- 主要内容 -->
+    <main>
+        <div class="register-container">
+            <div class="register-header">
+                <h1>注册账号</h1>
+                <p>创建一个账号以使用更多功能</p>
+            </div>
+            
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <i class="fas fa-user form-icon"></i>
+                    <input type="text" id="username" class="form-control" placeholder="请输入用户名" required>
+                    <div class="error-message" id="username-error">用户名不能为空</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <i class="fas fa-envelope form-icon"></i>
+                    <input type="email" id="email" class="form-control" placeholder="请输入邮箱地址" required>
+                    <div class="error-message" id="email-error">请输入有效的邮箱地址</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">手机号码</label>
+                    <i class="fas fa-mobile-alt form-icon"></i>
+                    <input type="tel" id="phone" class="form-control" placeholder="请输入手机号码" required pattern="[0-9]{11}">
+                    <div class="error-message" id="phone-error">请输入有效的手机号码</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <i class="fas fa-lock form-icon"></i>
+                    <input type="password" id="password" class="form-control" placeholder="请设置密码" required>
+                    <i class="fas fa-eye password-toggle" id="password-toggle"></i>
+                    <div class="error-message" id="password-error">密码不符合要求</div>
+                </div>
+                
+                <div class="password-requirements">
+                    <h3>密码要求：</h3>
+                    <div class="requirement-item" id="length-req">
+                        <i class="far fa-circle"></i> 至少8个字符
+                    </div>
+                    <div class="requirement-item" id="uppercase-req">
+                        <i class="far fa-circle"></i> 至少包含1个大写字母
+                    </div>
+                    <div class="requirement-item" id="lowercase-req">
+                        <i class="far fa-circle"></i> 至少包含1个小写字母
+                    </div>
+                    <div class="requirement-item" id="number-req">
+                        <i class="far fa-circle"></i> 至少包含1个数字
+                    </div>
+                    <div class="requirement-item" id="special-req">
+                        <i class="far fa-circle"></i> 至少包含1个特殊字符
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">确认密码</label>
+                    <i class="fas fa-lock form-icon"></i>
+                    <input type="password" id="confirm-password" class="form-control" placeholder="请再次输入密码" required>
+                    <i class="fas fa-eye password-toggle" id="confirm-password-toggle"></i>
+                    <div class="error-message" id="confirm-password-error">两次输入的密码不一致</div>
+                </div>
+                
+                <div class="form-check">
+                    <input type="checkbox" id="agree-terms" required>
+                    <label for="agree-terms">我已阅读并同意<a href="#" target="_blank">用户协议</a>和<a href="#" target="_blank">隐私政策</a></label>
+                </div>
+                
+                <button type="submit" class="register-button">注册</button>
+                
+                <div class="login-link">
+                    已有账号？<a href="login.html">立即登录</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- 使用占位符加载公共页脚组件 -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/components-loader.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换处理
+            const languageSelector = document.getElementById('language-selector');
+            
+            // 页面加载时检查本地存储中的语言偏好
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'cn';
+            
+            // 设置选择器的值为保存的语言
+            languageSelector.value = savedLanguage;
+            
+            // 加载页面时应用保存的语言设置
+            updatePageLanguage(savedLanguage);
+            
+            languageSelector.addEventListener('change', function(e) {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const selectedLanguage = e.target.value;
+                
+                // 保存所选语言到本地存储
+                localStorage.setItem('preferredLanguage', selectedLanguage);
+                
+                // 添加切换动画效果
+                selectedOption.style.animation = 'none';
+                setTimeout(() => {
+                    selectedOption.style.animation = 'selectFade 0.2s ease-out';
+                }, 0);
+                
+                // 更新页面文本
+                updatePageLanguage(selectedLanguage);
+            });
+            
+            function updatePageLanguage(language) {
+                const translations = {
+                    cn: {
+                        title: '注册账号',
+                        subtitle: '创建一个账号以使用更多功能',
+                        username: '用户名',
+                        usernamePlaceholder: '请输入用户名',
+                        usernameError: '用户名不能为空',
+                        email: '邮箱',
+                        emailPlaceholder: '请输入邮箱地址',
+                        emailError: '请输入有效的邮箱地址',
+                        phone: '手机号码',
+                        phonePlaceholder: '请输入手机号码',
+                        phoneError: '请输入有效的手机号码',
+                        password: '密码',
+                        passwordPlaceholder: '请设置密码',
+                        passwordError: '密码不符合要求',
+                        passwordRequirements: '密码要求：',
+                        req1: '至少8个字符',
+                        req2: '至少包含1个大写字母',
+                        req3: '至少包含1个小写字母',
+                        req4: '至少包含1个数字',
+                        req5: '至少包含1个特殊字符',
+                        confirmPassword: '确认密码',
+                        confirmPasswordPlaceholder: '请再次输入密码',
+                        confirmPasswordError: '两次输入的密码不一致',
+                        agreeTerms: '我已阅读并同意',
+                        terms: '用户协议',
+                        privacy: '隐私政策',
+                        registerButton: '注册',
+                        hasAccount: '已有账号？',
+                        login: '立即登录'
+                    },
+                    en: {
+                        title: 'Create Account',
+                        subtitle: 'Create an account to access more features',
+                        username: 'Username',
+                        usernamePlaceholder: 'Enter your username',
+                        usernameError: 'Username cannot be empty',
+                        email: 'Email',
+                        emailPlaceholder: 'Enter your email address',
+                        emailError: 'Please enter a valid email address',
+                        phone: 'Phone Number',
+                        phonePlaceholder: 'Please enter your phone number',
+                        phoneError: 'Please enter a valid phone number',
+                        password: 'Password',
+                        passwordPlaceholder: 'Set your password',
+                        passwordError: 'Password does not meet requirements',
+                        passwordRequirements: 'Password Requirements:',
+                        req1: 'At least 8 characters',
+                        req2: 'At least 1 uppercase letter',
+                        req3: 'At least 1 lowercase letter',
+                        req4: 'At least 1 number',
+                        req5: 'At least 1 special character',
+                        confirmPassword: 'Confirm Password',
+                        confirmPasswordPlaceholder: 'Enter your password again',
+                        confirmPasswordError: 'Passwords do not match',
+                        agreeTerms: 'I have read and agree to the ',
+                        terms: 'Terms of Service',
+                        privacy: 'Privacy Policy',
+                        registerButton: 'Register',
+                        hasAccount: 'Already have an account?',
+                        login: 'Login'
+                    }
+                };
+                
+                // 更新页面文本
+                const texts = translations[language];
+                document.title = `${texts.title} - 沈阳国际线虫标本保藏中心`;
+                
+                // 更新注册表单文本
+                document.querySelector('.register-header h1').textContent = texts.title;
+                document.querySelector('.register-header p').textContent = texts.subtitle;
+                
+                // 更新表单标签和占位符
+                document.querySelector('label[for="username"]').textContent = texts.username;
+                document.getElementById('username').placeholder = texts.usernamePlaceholder;
+                document.getElementById('username-error').textContent = texts.usernameError;
+                
+                document.querySelector('label[for="email"]').textContent = texts.email;
+                document.getElementById('email').placeholder = texts.emailPlaceholder;
+                document.getElementById('email-error').textContent = texts.emailError;
+                
+                document.querySelector('label[for="phone"]').textContent = texts.phone;
+                document.getElementById('phone').placeholder = texts.phonePlaceholder;
+                document.getElementById('phone-error').textContent = texts.phoneError;
+                
+                document.querySelector('label[for="password"]').textContent = texts.password;
+                document.getElementById('password').placeholder = texts.passwordPlaceholder;
+                document.getElementById('password-error').textContent = texts.passwordError;
+                
+                document.querySelector('.password-requirements h3').textContent = texts.passwordRequirements;
+                document.getElementById('length-req').innerHTML = document.getElementById('length-req').innerHTML.replace(/>[^<]+<\/i>/, '>' + texts.req1 + '</i>');
+                document.getElementById('uppercase-req').innerHTML = document.getElementById('uppercase-req').innerHTML.replace(/>[^<]+<\/i>/, '>' + texts.req2 + '</i>');
+                document.getElementById('lowercase-req').innerHTML = document.getElementById('lowercase-req').innerHTML.replace(/>[^<]+<\/i>/, '>' + texts.req3 + '</i>');
+                document.getElementById('number-req').innerHTML = document.getElementById('number-req').innerHTML.replace(/>[^<]+<\/i>/, '>' + texts.req4 + '</i>');
+                document.getElementById('special-req').innerHTML = document.getElementById('special-req').innerHTML.replace(/>[^<]+<\/i>/, '>' + texts.req5 + '</i>');
+                
+                document.querySelector('label[for="confirm-password"]').textContent = texts.confirmPassword;
+                document.getElementById('confirm-password').placeholder = texts.confirmPasswordPlaceholder;
+                document.getElementById('confirm-password-error').textContent = texts.confirmPasswordError;
+                
+                // 更新同意条款文本
+                const agreeLabel = document.querySelector('label[for="agree-terms"]');
+                agreeLabel.innerHTML = texts.agreeTerms + '<a href="#" target="_blank">' + texts.terms + '</a>和<a href="#" target="_blank">' + texts.privacy + '</a>';
+                
+                // 更新按钮和链接
+                document.querySelector('.register-button').textContent = texts.registerButton;
+                document.querySelector('.login-link').innerHTML = texts.hasAccount + '<a href="login.html">' + texts.login + '</a>';
+            }
+            
+            // 将updatePageLanguage函数暴露给全局，以便components-loader.js可以调用
+            window.updatePageLanguage = updatePageLanguage;
+            
+            // 密码显示/隐藏切换
+            const passwordToggle = document.getElementById('password-toggle');
+            const confirmPasswordToggle = document.getElementById('confirm-password-toggle');
+            const passwordField = document.getElementById('password');
+            const confirmPasswordField = document.getElementById('confirm-password');
+            
+            passwordToggle.addEventListener('click', function() {
+                togglePasswordVisibility(passwordField, passwordToggle);
+            });
+            
+            confirmPasswordToggle.addEventListener('click', function() {
+                togglePasswordVisibility(confirmPasswordField, confirmPasswordToggle);
+            });
+            
+            function togglePasswordVisibility(field, icon) {
+                if (field.type === 'password') {
+                    field.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    field.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+            
+            // 密码强度检查
+            const passwordField2 = document.getElementById('password');
+            const lengthReq = document.getElementById('length-req');
+            const uppercaseReq = document.getElementById('uppercase-req');
+            const lowercaseReq = document.getElementById('lowercase-req');
+            const numberReq = document.getElementById('number-req');
+            const specialReq = document.getElementById('special-req');
+            
+            passwordField2.addEventListener('input', function() {
+                const password = this.value;
+                
+                // 检查长度
+                if (password.length >= 8) {
+                    updateRequirement(lengthReq, true);
+                } else {
+                    updateRequirement(lengthReq, false);
+                }
+                
+                // 检查大写字母
+                if (/[A-Z]/.test(password)) {
+                    updateRequirement(uppercaseReq, true);
+                } else {
+                    updateRequirement(uppercaseReq, false);
+                }
+                
+                // 检查小写字母
+                if (/[a-z]/.test(password)) {
+                    updateRequirement(lowercaseReq, true);
+                } else {
+                    updateRequirement(lowercaseReq, false);
+                }
+                
+                // 检查数字
+                if (/[0-9]/.test(password)) {
+                    updateRequirement(numberReq, true);
+                } else {
+                    updateRequirement(numberReq, false);
+                }
+                
+                // 检查特殊字符
+                if (/[^A-Za-z0-9]/.test(password)) {
+                    updateRequirement(specialReq, true);
+                } else {
+                    updateRequirement(specialReq, false);
+                }
+            });
+            
+            function updateRequirement(element, isValid) {
+                const icon = element.querySelector('i');
+                
+                if (isValid) {
+                    element.classList.add('valid');
+                    element.classList.remove('invalid');
+                    icon.className = 'fas fa-check-circle';
+                } else {
+                    element.classList.add('invalid');
+                    element.classList.remove('valid');
+                    icon.className = 'fas fa-times-circle';
+                }
+            }
+            
+            // 表单验证
+            const registerForm = document.getElementById('register-form');
+            const usernameField = document.getElementById('username');
+            const emailField = document.getElementById('email');
+            const confirmPasswordField2 = document.getElementById('confirm-password');
+            const phoneInput = document.getElementById('phone');
+            
+            // 添加手机号码验证
+            phoneInput.addEventListener('input', function() {
+                const phoneNumber = this.value.trim();
+                const phoneError = document.getElementById('phone-error');
+                
+                if (phoneNumber.length !== 11 || !/^1[3-9]\d{9}$/.test(phoneNumber)) {
+                    phoneError.style.display = 'block';
+                    this.parentElement.classList.add('error');
+                } else {
+                    phoneError.style.display = 'none';
+                    this.parentElement.classList.remove('error');
+                }
+            });
+            
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                // 验证用户名
+                if (usernameField.value.trim() === '') {
+                    showError('username-error', '用户名不能为空');
+                    isValid = false;
+                } else {
+                    hideError('username-error');
+                }
+                
+                // 验证邮箱
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(emailField.value)) {
+                    showError('email-error', '请输入有效的邮箱地址');
+                    isValid = false;
+                } else {
+                    hideError('email-error');
+                }
+                
+                // 验证手机号码
+                const phoneNumber = phoneInput.value.trim();
+                if (phoneNumber.length !== 11 || !/^1[3-9]\d{9}$/.test(phoneNumber)) {
+                    document.getElementById('phone-error').style.display = 'block';
+                    phoneInput.parentElement.classList.add('error');
+                    isValid = false;
+                } else {
+                    document.getElementById('phone-error').style.display = 'none';
+                    phoneInput.parentElement.classList.remove('error');
+                }
+                
+                // 验证密码
+                const password = passwordField2.value;
+                if (password.length < 8 || !/[A-Z]/.test(password) || 
+                    !/[a-z]/.test(password) || !/[0-9]/.test(password) || 
+                    !/[^A-Za-z0-9]/.test(password)) {
+                    showError('password-error', '密码不符合要求');
+                    isValid = false;
+                } else {
+                    hideError('password-error');
+                }
+                
+                // 验证确认密码
+                if (confirmPasswordField2.value !== password) {
+                    showError('confirm-password-error', '两次输入的密码不一致');
+                    isValid = false;
+                } else {
+                    hideError('confirm-password-error');
+                }
+                
+                if (isValid) {
+                    // 提交表单，这里可以添加AJAX请求或其他逻辑
+                    alert('注册成功！即将跳转到登录页面');
+                    window.location.href = 'login.html';
+                }
+            });
+            
+            function showError(elementId, message) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            function hideError(elementId) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.style.display = 'none';
+            }
+        });
+    </script>
+    <!-- 添加模拟登录脚本，用于测试 -->
+    <script src="js/login-simulation.js"></script>
+    <!-- 添加用户头像修复脚本 -->
+    <script src="js/avatar-fix.js"></script>
+</body>
+</html> 

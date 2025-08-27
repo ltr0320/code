@@ -1,0 +1,52 @@
+# 网站所需图片资源指南
+
+请在此文件夹中添加以下图片资源：
+
+## 1. logo.png - SINC徽标
+- 推荐尺寸: 200x100像素
+- 建议使用透明背景的PNG格式
+- 设计建议:
+  * 使用绿色和黑色作为主色调
+  * 可以包含"SINC"文字和线虫简化图形
+  * 参考现有图片中的样式，左侧为黑色的"SINC"字样，右侧为绿色线条
+
+## 2. nematode1.jpg - 线虫显微图像1
+- 推荐尺寸: 800x500像素
+- 特征: 蓝色背景的S形线虫，与参考图中类似
+- 获取方式:
+  * 可从科学图库网站下载线虫显微图像
+  * 可联系当地大学生物学系获取授权使用的显微图像
+  * 推荐图库: Science Photo Library, Shutterstock的线虫显微图像集
+
+## 3. nematode2.jpg - 线虫显微图像2
+- 推荐尺寸: 800x500像素
+- 建议选择不同角度或不同种类的线虫显微图像
+
+## 4. nematode3.jpg - 线虫显微图像3
+- 推荐尺寸: 800x500像素
+- 建议选择不同角度或不同种类的线虫显微图像
+
+## 5. user-avatar.png - 用户头像图标
+- 推荐尺寸: 100x100像素
+- 建议使用简单的用户轮廓图标
+- 获取方式:
+  * 可使用Font Awesome等图标库的用户图标
+  * 可从Flaticon等图标网站下载免费用户图标
+
+## 临时替代方案
+
+如果暂时无法获取上述图片，您可以使用以下在线占位图服务来替代:
+
+1. 对于logo: https://placehold.co/200x100/5e6e63/FFFFFF?text=SINC
+2. 对于线虫图像: https://placehold.co/800x500/0066cc/FFFFFF?text=线虫图像
+3. 对于用户头像: https://placehold.co/100x100/FFFFFF/333333?text=用户
+
+## 免费资源网站
+
+- Unsplash (https://unsplash.com) - 免费高质量图片
+- Pexels (https://pexels.com) - 免费高质量图片和视频
+- Pixabay (https://pixabay.com) - 免费图片和插图
+- Flaticon (https://www.flaticon.com) - 免费图标
+- Icons8 (https://icons8.com) - 免费图标和插图
+
+这些图片资源对于网站的正常显示是必要的。在实际部署前，请确保所有图片资源已经添加。 

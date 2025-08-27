@@ -1,0 +1,37 @@
+<!-- 页面头部：包含logo、导航和用户设置 -->
+<header id="common-header">
+    <!-- Logo区域 -->
+    <div class="logo-container">
+        <img src="/code/study/images/logo.png" alt="SINC Logo" class="logo">
+    </div>
+    
+    <!-- 主导航菜单 -->
+    <nav class="main-nav">
+        <ul>
+            <li><a href="/code/study/index.html" class="nav-item" id="nav-home"><i class="fas fa-home"></i> 首页</a></li>
+            <li><a href="/code/study/taxonomy.html" class="nav-item" id="nav-taxonomy"><i class="fas fa-list-ul"></i> 分类/索引</a></li>
+            <li><a href="/code/study/identification.html" class="nav-item" id="nav-identification"><i class="fas fa-microscope"></i> 智能鉴定</a></li>
+            <li><a href="/code/study/help.html" class="nav-item" id="nav-help"><i class="fas fa-question-circle"></i> 帮助</a></li>
+        </ul>
+    </nav>
+    
+    <!-- 用户设置区域：语言选择、登录和用户头像 -->
+    <div class="user-settings">
+        <select id="language-selector">
+            <option value="cn">简体中文</option>
+            <option value="en">English</option>
+        </select>
+        <a href="/code/study/login.html" class="login-btn" id="login-btn">登录</a>
+        <div class="user-avatar">
+            <!-- 使用SVG作为默认头像 -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%236fcf7c'/%3E%3Ccircle cx='20' cy='15' r='6' fill='white'/%3E%3Cpath d='M8 35 C 8 25 32 25 32 35' fill='white'/%3E%3C/svg%3E" alt="用户头像">
+            <!-- 添加用户菜单 -->
+            <div class="user-menu">
+                <ul>
+                    <li><i class="fas fa-user"></i> 个人资料</li>
+                    <li><i class="fas fa-sign-out-alt"></i> 退出登录</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header> 

@@ -1,0 +1,28 @@
+<svg width="200" height="100" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .title {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+    .subtitle {
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      fill: #ddd;
+    }
+    .worm {
+      fill: none;
+      stroke: #6fcf7c;
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+  </style>
+  
+  <rect width="200" height="100" fill="#5e6e63" />
+  
+  <!-- SINC 文字 -->
+  <text x="20" y="45" class="title" font-size="30" fill="#000">SINC</text>
+  <text x="20" y="60" class="subtitle">ShanYang International Nematode Collection</text>
+  
+  <!-- 线虫形状 -->
+  <path d="M120,30 C140,20 160,40 180,30 C160,50 140,60 120,70 C140,80 160,70 180,80" class="worm" />
+</svg> 

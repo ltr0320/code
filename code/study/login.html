@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 基本元信息 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SINC-线虫学网站，提供线虫分类、鉴定和研究资源">
+    <meta name="keywords" content="线虫,分类学,生物学,SINC,ShanYang,线虫鉴定,登录">
+    <meta name="theme-color" content="#6fcf7c">
+    <title>用户登录 - 沈阳国际线虫标本保藏中心</title>
+    
+    <!-- 样式表和字体资源 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 预加载Google字体以提高性能 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 在登录页面强制隐藏登录按钮和用户头像 */
+        #login-btn, .login-btn, .user-avatar {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        
+        /* 语言切换动画样式 */
+        #language-selector {
+            padding: 8px 12px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 6px;
+            background-color: transparent;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #language-selector:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #language-selector:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        #language-selector option {
+            background-color: #fff;
+            color: var(--text-dark);
+            padding: 10px;
+        }
+        
+        /* 添加选项切换动画 */
+        @keyframes selectFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #language-selector option {
+            animation: selectFade 0.2s ease-out;
+        }
+        
+        /* 登录页面样式 */
+        .login-container {
+            max-width: 450px;
+            margin: 80px auto;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .login-container:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .login-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        .login-header p {
+            color: var(--text-medium);
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        
+        .login-form {
+            margin-top: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border-radius: 8px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            background-color: white;
+            font-size: 15px;
+            color: var(--text-dark);
+            transition: var(--transition-normal);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember-me input {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+        }
+        
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition-normal);
+        }
+        
+        .forgot-password:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .login-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        .login-button i {
+            margin-right: 8px;
+        }
+        
+        .login-divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--text-medium);
+        }
+        
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: rgba(76, 175, 80, 0.2);
+        }
+        
+        .login-divider span {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .register-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            text-decoration: none;
+        }
+        
+        .register-button:hover {
+            background-color: rgba(76, 175, 80, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+        }
+        
+        .back-to-home {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .back-to-home a {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition-normal);
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .back-to-home a:hover {
+            color: var(--primary-color);
+        }
+        
+        .back-to-home a i {
+            margin-right: 5px;
+        }
+        
+        /* 登录选项卡样式 */
+        .login-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--text-dark);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            outline: none;
+        }
+        
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            background-color: rgba(76, 175, 80, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.1);
+        }
+        
+        /* 手机登录表单样式 */
+        .login-form {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .verification-group,
+        .password-group {
+            position: relative;
+        }
+        
+        .switch-login-type {
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 13px;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        
+        .switch-login-type:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        .send-code-btn {
+            position: absolute;
+            right: 10px;
+            top: 42px;
+            padding: 8px 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .send-code-btn:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .send-code-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        /* 表单添加动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .login-container {
+                margin: 40px 20px;
+                padding: 30px 20px;
+            }
+        }
+        
+        /* 表单验证样式 */
+        .form-group .error-message {
+            color: #e53935;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-group.error input {
+            border-color: #e53935;
+            box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+        }
+        
+        .form-group.error .error-message {
+            display: block;
+        }
+        
+        .form-group.error i {
+            color: #e53935;
+        }
+        
+        /* 用户菜单样式 */
+        .user-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 10px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            z-index: 100;
+            animation: scale-in 0.2s ease-out;
+            display: none;
+            min-width: 180px;
+            overflow: hidden;
+        }
+        
+        .user-menu.active {
+            display: block;
+        }
+        
+        .user-menu:before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 15px;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            transform: rotate(45deg);
+            box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .user-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .user-menu li {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition-fast);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-menu li:last-child {
+            border-bottom: none;
+        }
+        
+        .user-menu li:hover {
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        
+        .user-menu li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部：包含logo、导航和用户设置 -->
+    <header>
+        <!-- Logo区域 -->
+        <div class="logo-container">
+            <img src="images/logo.png.png" alt="SINC Logo" class="logo">
+        </div>
+        
+        <!-- 主导航菜单 -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="nav-item"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="taxonomy.html" class="nav-item"><i class="fas fa-list-ul"></i> 分类/索引</a></li>
+                <li><a href="identification.html" class="nav-item"><i class="fas fa-microscope"></i> 智能鉴定</a></li>
+                <li><a href="help.html" class="nav-item"><i class="fas fa-question-circle"></i> 帮助</a></li>
+            </ul>
+        </nav>
+        
+        <!-- 用户设置区域：语言选择、登录和用户头像 -->
+        <div class="user-settings">
+            <select id="language-selector">
+                <option value="cn">简体中文</option>
+                <option value="en">English</option>
+            </select>
+            <a href="login.html" class="login-btn active" id="login-btn">登录</a>
+            <div class="user-avatar">
+                <!-- 使用SVG作为默认头像 -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%236fcf7c'/%3E%3Ccircle cx='20' cy='15' r='6' fill='white'/%3E%3Cpath d='M8 35 C 8 25 32 25 32 35' fill='white'/%3E%3C/svg%3E" alt="用户头像">
+                <!-- 添加用户菜单 -->
+                <div class="user-menu">
+                    <ul>
+                        <li><i class="fas fa-user"></i> 个人资料</li>
+                        <li><i class="fas fa-sign-out-alt"></i> 退出登录</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main>
+        <div class="login-container">
+            <div class="login-header">
+                <h1>用户登录</h1>
+                <p>欢迎来到沈阳国际线虫标本保藏中心</p>
+            </div>
+            
+            <!-- 登录切换区域 -->
+            <div class="login-tabs">
+                <button class="tab-btn active" data-target="email-login-form">邮箱登录</button>
+                <button class="tab-btn" data-target="phone-login-form">手机登录</button>
+            </div>
+            
+            <!-- 邮箱登录表单 -->
+            <form class="login-form active" id="email-login-form">
+                <div class="form-group">
+                    <label for="email">邮箱地址</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" name="email" placeholder="请输入您的邮箱地址" required>
+                    <div class="error-message">请输入有效的邮箱地址</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" name="password" placeholder="请输入您的密码" required>
+                    <div class="error-message">密码不能为空</div>
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">记住我</label>
+                    </div>
+                    <a href="#" class="forgot-password">忘记密码？</a>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    <i class="fas fa-sign-in-alt"></i>
+                    登录
+                </button>
+            </form>
+            
+            <!-- 手机登录表单 -->
+            <form class="login-form" id="phone-login-form" style="display: none;">
+                <div class="form-group">
+                    <label for="phone">手机号码</label>
+                    <i class="fas fa-mobile-alt"></i>
+                    <input type="tel" id="phone" name="phone" placeholder="请输入您的手机号码" required pattern="[0-9]{11}">
+                    <div class="error-message">请输入有效的手机号码</div>
+                </div>
+                
+                <div class="form-group verification-group">
+                    <label for="verification">
+                        <span class="login-switch-text">验证码</span>
+                        <a href="javascript:void(0)" class="switch-login-type">使用密码登录</a>
+                    </label>
+                    <i class="fas fa-shield-alt"></i>
+                    <input type="text" id="verification" name="verification" placeholder="请输入验证码" required>
+                    <button type="button" class="send-code-btn">获取验证码</button>
+                    <div class="error-message">请输入验证码</div>
+                </div>
+                
+                <div class="form-group password-group" style="display: none;">
+                    <label for="phone-password">
+                        <span class="login-switch-text">密码</span>
+                        <a href="javascript:void(0)" class="switch-login-type">使用验证码登录</a>
+                    </label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="phone-password" name="phone-password" placeholder="请输入密码" required>
+                    <div class="error-message">密码不能为空</div>
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember-phone" name="remember-phone">
+                        <label for="remember-phone">记住我</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    <i class="fas fa-sign-in-alt"></i>
+                    登录
+                </button>
+            </form>
+            
+            <div class="login-divider">
+                <span>或者</span>
+            </div>
+            
+            <div class="register-link">
+                <a href="register.html" class="register-button">
+                    <i class="fas fa-user-plus"></i>
+                    注册新账号
+                </a>
+            </div>
+            
+            <div class="back-to-home">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i>
+                    返回首页
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 添加页脚信息 -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 沈阳农业大学植物保护学院</p> 
+            <p>© 2025 沈阳国际线虫标本保藏中心 (SINC)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加语言切换处理
+            const languageSelector = document.getElementById('language-selector');
+            
+            // 页面加载时检查本地存储中的语言偏好
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'cn';
+            
+            // 设置选择器的值为保存的语言
+            languageSelector.value = savedLanguage;
+            
+            // 加载页面时应用保存的语言设置
+            updatePageLanguage(savedLanguage);
+            
+            languageSelector.addEventListener('change', function(e) {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const selectedLanguage = e.target.value;
+                
+                // 保存所选语言到本地存储
+                localStorage.setItem('preferredLanguage', selectedLanguage);
+                
+                // 添加切换动画效果
+                selectedOption.style.animation = 'none';
+                setTimeout(() => {
+                    selectedOption.style.animation = 'selectFade 0.2s ease-out';
+                }, 0);
+                
+                // 更新页面文本
+                updatePageLanguage(selectedLanguage);
+            });
+            
+            // 添加用户头像点击事件
+            const userAvatar = document.querySelector('.user-avatar');
+            const userMenu = document.querySelector('.user-menu');
+            
+            userAvatar.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userMenu.classList.toggle('active');
+            });
+            
+            // 点击页面其他区域关闭用户菜单
+            document.addEventListener('click', function() {
+                userMenu.classList.remove('active');
+            });
+            
+            function updatePageLanguage(language) {
+                const translations = {
+                    cn: {
+                        title: '用户登录 - 沈阳国际线虫标本保藏中心',
+                        nav: {
+                            home: '首页',
+                            taxonomy: '分类/索引',
+                            identification: '智能鉴定',
+                            help: '帮助'
+                        },
+                        login: {
+                            header: '用户登录',
+                            welcome: '欢迎回到沈阳国际线虫标本保藏中心',
+                            email: '邮箱地址',
+                            emailPlaceholder: '请输入您的邮箱地址',
+                            emailError: '请输入有效的邮箱地址',
+                            password: '密码',
+                            passwordPlaceholder: '请输入您的密码',
+                            passwordError: '密码不能为空',
+                            remember: '记住我',
+                            forgot: '忘记密码？',
+                            loginButton: '登录',
+                            or: '或者',
+                            register: '注册新账号',
+                            backHome: '返回首页',
+                            // 手机登录相关文本
+                            phoneTab: '手机登录',
+                            emailTab: '邮箱登录',
+                            phone: '手机号码',
+                            phonePlaceholder: '请输入您的手机号码',
+                            phoneError: '请输入有效的手机号码',
+                            verification: '验证码',
+                            verificationPlaceholder: '请输入验证码',
+                            verificationError: '请输入验证码',
+                            getVerification: '获取验证码',
+                            usePassword: '使用密码登录',
+                            useVerification: '使用验证码登录'
+                        },
+                        loginBtn: '登录',
+                        footer: {
+                            line1: '© 2025 沈阳农业大学植物保护学院',
+                            line2: '© 2025 沈阳国际线虫标本保藏中心 (SINC)'
+                        }
+                    },
+                    en: {
+                        title: 'User Login - ShanYang International Nematode Collection',
+                        nav: {
+                            home: 'Home',
+                            taxonomy: 'Taxonomy/Index',
+                            identification: 'Smart ID',
+                            help: 'Help'
+                        },
+                        login: {
+                            header: 'User Login',
+                            welcome: 'Welcome back to ShanYang International Nematode Collection',
+                            email: 'Email Address',
+                            emailPlaceholder: 'Please enter your email address',
+                            emailError: 'Please enter a valid email address',
+                            password: 'Password',
+                            passwordPlaceholder: 'Please enter your password',
+                            passwordError: 'Password cannot be empty',
+                            remember: 'Remember me',
+                            forgot: 'Forgot password?',
+                            loginButton: 'Login',
+                            or: 'or',
+                            register: 'Register New Account',
+                            backHome: 'Back to Home',
+                            // 手机登录相关文本
+                            phoneTab: 'Phone Login',
+                            emailTab: 'Email Login',
+                            phone: 'Phone Number',
+                            phonePlaceholder: 'Please enter your phone number',
+                            phoneError: 'Please enter a valid phone number',
+                            verification: 'Verification Code',
+                            verificationPlaceholder: 'Please enter verification code',
+                            verificationError: 'Please enter verification code',
+                            getVerification: 'Get Code',
+                            usePassword: 'Use Password',
+                            useVerification: 'Use Verification Code'
+                        },
+                        loginBtn: 'Login',
+                        footer: {
+                            line1: '© 2025 Shenyang Agricultural University, College of Plant Protection',
+                            line2: '© 2025 ShanYang International Nematode Collection (SINC)'
+                        }
+                    }
+                };
+                
+                const texts = translations[language];
+                
+                // 更新标题
+                document.title = texts.title;
+                
+                // 更新导航菜单
+                document.querySelector('a[href="index.html"].nav-item').innerHTML = `<i class="fas fa-home"></i> ${texts.nav.home}`;
+                document.querySelector('a[href="taxonomy.html"]').innerHTML = `<i class="fas fa-list-ul"></i> ${texts.nav.taxonomy}`;
+                document.querySelector('a[href="identification.html"').innerHTML = `<i class="fas fa-microscope"></i> ${texts.nav.identification}`;
+                document.querySelector('a[href="help.html"').innerHTML = `<i class="fas fa-question-circle"></i> ${texts.nav.help}`;
+                
+                // 更新登录按钮
+                document.querySelector('.login-btn').textContent = texts.loginBtn;
+                
+                // 更新登录表单
+                document.querySelector('.login-header h1').textContent = texts.login.header;
+                document.querySelector('.login-header p').textContent = texts.login.welcome;
+                
+                // 更新登录切换选项卡
+                document.querySelectorAll('.tab-btn')[0].textContent = texts.login.emailTab;
+                document.querySelectorAll('.tab-btn')[1].textContent = texts.login.phoneTab;
+                
+                // 更新邮箱登录表单
+                document.querySelector('label[for="email"]').textContent = texts.login.email;
+                document.querySelector('#email').placeholder = texts.login.emailPlaceholder;
+                document.querySelector('#email').nextElementSibling.textContent = texts.login.emailError;
+                
+                document.querySelector('label[for="password"]').textContent = texts.login.password;
+                document.querySelector('#password').placeholder = texts.login.passwordPlaceholder;
+                document.querySelector('#password').nextElementSibling.textContent = texts.login.passwordError;
+                
+                // 更新手机登录表单
+                document.querySelector('label[for="phone"]').textContent = texts.login.phone;
+                document.querySelector('#phone').placeholder = texts.login.phonePlaceholder;
+                document.querySelector('#phone').nextElementSibling.textContent = texts.login.phoneError;
+                
+                document.querySelector('.verification-group .login-switch-text').textContent = texts.login.verification;
+                document.querySelector('#verification').placeholder = texts.login.verificationPlaceholder;
+                document.querySelector('.verification-group .error-message').textContent = texts.login.verificationError;
+                document.querySelector('.send-code-btn').textContent = texts.login.getVerification;
+                
+                document.querySelector('.password-group .login-switch-text').textContent = texts.login.password;
+                document.querySelector('#phone-password').placeholder = texts.login.passwordPlaceholder;
+                document.querySelector('.password-group .error-message').textContent = texts.login.passwordError;
+                
+                document.querySelectorAll('.switch-login-type')[0].textContent = texts.login.usePassword;
+                document.querySelectorAll('.switch-login-type')[1].textContent = texts.login.useVerification;
+                
+                document.querySelectorAll('label[for="remember"], label[for="remember-phone"]').forEach(el => {
+                    el.textContent = texts.login.remember;
+                });
+                
+                document.querySelector('.forgot-password').textContent = texts.login.forgot;
+                
+                document.querySelectorAll('.login-button').forEach(button => {
+                    button.innerHTML = `<i class="fas fa-sign-in-alt"></i> ${texts.login.loginButton}`;
+                });
+                
+                document.querySelector('.login-divider span').textContent = texts.login.or;
+                document.querySelector('.register-button').innerHTML = `<i class="fas fa-user-plus"></i> ${texts.login.register}`;
+                document.querySelector('.back-to-home a').innerHTML = `<i class="fas fa-arrow-left"></i> ${texts.login.backHome}`;
+                
+                // 更新页脚
+                const footerParagraphs = document.querySelectorAll('.footer-content p');
+                footerParagraphs[0].textContent = texts.footer.line1;
+                footerParagraphs[1].textContent = texts.footer.line2;
+            }
+            
+            // 表单切换逻辑
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除所有选项卡的活动状态
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    // 隐藏所有表单
+                    document.querySelectorAll('.login-form').forEach(form => {
+                        form.style.display = 'none';
+                        form.classList.remove('active');
+                    });
+                    
+                    // 设置当前选项卡为活动状态
+                    this.classList.add('active');
+                    // 显示对应的表单
+                    const targetForm = document.getElementById(this.getAttribute('data-target'));
+                    targetForm.style.display = 'block';
+                    targetForm.classList.add('active');
+                    
+                    // 动画效果
+                    targetForm.style.animation = 'none';
+                    setTimeout(() => {
+                        targetForm.style.animation = 'fadeIn 0.3s ease-out';
+                    }, 10);
+                });
+            });
+            
+            // 验证码/密码登录方式切换
+            const loginTypeSwitchers = document.querySelectorAll('.switch-login-type');
+            loginTypeSwitchers.forEach(switcher => {
+                switcher.addEventListener('click', function() {
+                    const verificationGroup = document.querySelector('.verification-group');
+                    const passwordGroup = document.querySelector('.password-group');
+                    
+                    if (verificationGroup.style.display !== 'none') {
+                        verificationGroup.style.display = 'none';
+                        passwordGroup.style.display = 'block';
+                    } else {
+                        passwordGroup.style.display = 'none';
+                        verificationGroup.style.display = 'block';
+                    }
+                });
+            });
+            
+            // 发送验证码按钮点击事件
+            const sendCodeBtn = document.querySelector('.send-code-btn');
+            sendCodeBtn.addEventListener('click', function() {
+                const phoneInput = document.getElementById('phone');
+                const phoneNumber = phoneInput.value.trim();
+                
+                // 简单的手机号码验证
+                if (phoneNumber.length !== 11 || !/^\d+$/.test(phoneNumber)) {
+                    setError(phoneInput, true);
+                    return;
+                }
+                
+                // 发送验证码逻辑
+                let countdown = 60;
+                this.disabled = true;
+                this.textContent = `${countdown}秒后重新获取`;
+                
+                const timer = setInterval(() => {
+                    countdown--;
+                    this.textContent = `${countdown}秒后重新获取`;
+                    
+                    if (countdown <= 0) {
+                        clearInterval(timer);
+                        this.disabled = false;
+                        this.textContent = '获取验证码';
+                    }
+                }, 1000);
+                
+                // 模拟验证码发送成功
+                alert('验证码已发送，请注意查收！');
+            });
+            
+            // 表单验证
+            const emailLoginForm = document.getElementById('email-login-form');
+            const phoneLoginForm = document.getElementById('phone-login-form');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const phoneInput = document.getElementById('phone');
+            const verificationInput = document.getElementById('verification');
+            const phonePasswordInput = document.getElementById('phone-password');
+            
+            emailLoginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // 验证邮箱
+                if (!validateEmail(emailInput.value)) {
+                    setError(emailInput, true);
+                    isValid = false;
+                } else {
+                    setError(emailInput, false);
+                }
+                
+                // 验证密码
+                if (passwordInput.value.trim() === '') {
+                    setError(passwordInput, true);
+                    isValid = false;
+                } else {
+                    setError(passwordInput, false);
+                }
+                
+                if (isValid) {
+                    // 这里可以添加实际的登录逻辑
+                    console.log('邮箱登录表单验证通过，准备提交');
+                    // emailLoginForm.submit();
+                    
+                    // 在localStorage中设置用户登录状态
+                    localStorage.setItem('userLoggedIn', 'true');
+                    
+                    // 模拟登录成功，跳转到首页
+                    alert('登录成功！');
+                    window.location.href = 'index.html';
+                }
+            });
+            
+            phoneLoginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // 验证手机号
+                if (phoneInput.value.trim().length !== 11 || !/^\d+$/.test(phoneInput.value.trim())) {
+                    setError(phoneInput, true);
+                    isValid = false;
+                } else {
+                    setError(phoneInput, false);
+                }
+                
+                // 根据当前显示的登录方式验证
+                if (document.querySelector('.verification-group').style.display !== 'none') {
+                    // 验证验证码
+                    if (verificationInput.value.trim() === '') {
+                        setError(verificationInput, true);
+                        isValid = false;
+                    } else {
+                        setError(verificationInput, false);
+                    }
+                } else {
+                    // 验证密码
+                    if (phonePasswordInput.value.trim() === '') {
+                        setError(phonePasswordInput, true);
+                        isValid = false;
+                    } else {
+                        setError(phonePasswordInput, false);
+                    }
+                }
+                
+                if (isValid) {
+                    // 这里可以添加实际的登录逻辑
+                    console.log('手机登录表单验证通过，准备提交');
+                    // phoneLoginForm.submit();
+                    
+                    // 在localStorage中设置用户登录状态
+                    localStorage.setItem('userLoggedIn', 'true');
+                    
+                    // 模拟登录成功，跳转到首页
+                    alert('登录成功！');
+                    window.location.href = 'index.html';
+                }
+            });
+            
+            function validateEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+            
+            function setError(input, isError) {
+                const formGroup = input.parentElement;
+                if (isError) {
+                    formGroup.classList.add('error');
+                } else {
+                    formGroup.classList.remove('error');
+                }
+            }
+            
+            // 实时验证
+            emailInput.addEventListener('input', function() {
+                if (this.value.trim() !== '' && !validateEmail(this.value)) {
+                    setError(this, true);
+                } else {
+                    setError(this, false);
+                }
+            });
+            
+            passwordInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    setError(this, true);
+                } else {
+                    setError(this, false);
+                }
+            });
+            
+            phoneInput.addEventListener('input', function() {
+                if (this.value.trim().length !== 11 || !/^\d+$/.test(this.value.trim())) {
+                    setError(this, true);
+                } else {
+                    setError(this, false);
+                }
+            });
+            
+            verificationInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    setError(this, true);
+                } else {
+                    setError(this, false);
+                }
+            });
+            
+            phonePasswordInput.addEventListener('input', function() {
+                if (this.value.trim() === '') {
+                    setError(this, true);
+                } else {
+                    setError(this, false);
+                }
+            });
+        });
+    </script>
+    <!-- 添加模拟登录脚本，用于测试 -->
+    <script src="js/login-simulation.js"></script>
+    <!-- 添加用户头像修复脚本 -->
+    <script src="js/avatar-fix.js"></script>
+</body>
+</html> 

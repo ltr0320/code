@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 基本元信息 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="沈阳农业大学北方线虫研究所官方网站">
+    <meta name="keywords" content="线虫,沈阳农业大学,北方线虫研究所,农业,生物学,研究">
+    <meta name="theme-color" content="#6fcf7c">
+    <title>沈阳农业大学 北方线虫研究所</title>
+    
+    <!-- 样式表和字体资源 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 预加载Google字体以提高性能 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #388E3C;
+            --accent-color: #8BC34A;
+            --background-color: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #f8f9fa;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.3s;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* 顶部导航样式 */
+        .navbar {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.5rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            display: none;
+        }
+        
+        .navbar-links {
+            display: none;
+        }
+        
+        /* 主标题样式 */
+        .main-title {
+            text-align: center;
+            padding: 2rem 0;
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* 主菜单样式 */
+        .main-menu {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+            background-color: #fff;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .menu-item {
+            padding: 0.5rem 2rem;
+            margin: 0 0.5rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            border-radius: var(--border-radius);
+            transition: all var(--transition-speed);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item:hover {
+            background-color: rgba(139, 195, 74, 0.2); /* 更柔和的悬停效果 */
+            color: var(--primary-color);
+        }
+        
+        .menu-item.active {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 添加菜单项点击时的波纹效果 */
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .menu-item:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            20% {
+                transform: scale(25, 25);
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(40, 40);
+            }
+        }
+        
+        /* 内容区域样式 */
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .content-section {
+            display: none; /* 默认隐藏所有内容区域 */
+        }
+        
+        .content-section.active {
+            display: block; /* 显示激活的内容区域 */
+        }
+        
+        /* 轮播图样式 */
+        .image-slider {
+            width: 100%;
+            height: 400px;
+            background-color: #ddd;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slider-controls {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+        }
+        
+        .slider-dot.active {
+            background-color: white;
+        }
+        
+        .slider-count {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.3);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        /* 信息框样式 */
+        .info-box {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .info-box h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .info-box p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            text-indent: 2em;
+            line-height: 1.8;
+        }
+        
+        /* 页脚样式 */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 45%;
+            padding: 0 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section h3 {
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+        
+        .footer-section a:hover {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .navbar-links {
+                margin-top: 1rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .main-menu {
+                flex-wrap: wrap;
+            }
+            
+            .menu-item {
+                margin-bottom: 0.5rem;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+            }
+        }
+        
+        /* 语言切换样式 */
+        #language-selector {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background-color: transparent;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 6px 0;
+            font-weight: 500;
+        }
+        
+        #language-selector:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #language-selector:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        #language-selector option {
+            background-color: #fff;
+            color: var(--text-dark);
+            padding: 10px;
+        }
+        
+        /* 添加选项切换动画 */
+        @keyframes selectFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 文本内容淡入动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0.5;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* 为info-box添加过渡效果 */
+        .info-box p {
+            transition: all 0.3s ease;
+        }
+        
+        #language-selector option {
+            animation: selectFade 0.2s ease-out;
+        }
+        
+        /* 师资人才新样式 */
+        .faculty-container {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            background-color: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+        
+        .faculty-college-title {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            margin-top: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .faculty-item {
+            display: flex;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        
+        .faculty-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .faculty-image {
+            width: auto;
+            min-width: 250px;
+            max-width: 250px;
+            height: 350px;
+            min-height: 350px;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: #666;
+            border-right: 1px solid #eee;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .faculty-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.1) 100%);
+            pointer-events: none;
+        }
+        
+        .faculty-image img {
+            width: 100%;
+            height: auto;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+            filter: saturate(1.05);
+        }
+        
+        .faculty-item:hover .faculty-image img {
+            transform: scale(1.05);
+        }
+        
+        .faculty-info {
+            flex: 1;
+            padding: 20px 25px;
+        }
+        
+        .faculty-info h3 {
+            margin-top: 0;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .faculty-info p {
+            margin: 0 0 12px 0;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            color: #505050;
+            text-align: justify;
+        }
+        
+        .faculty-info p.professor-info {
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+        
+        .faculty-info .professor-title {
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-right: 5px;
+        }
+        
+        .faculty-info .info-item {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .faculty-info .email-link {
+            color: #0563c1;
+            text-decoration: none;
+        }
+        
+        .faculty-info .email-link:hover {
+            text-decoration: underline;
+        }
+        
+        .faculty-more-link {
+            display: inline-block;
+            float: right;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: color 0.2s ease;
+        }
+        
+        .faculty-more-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        /* 师资人才区域整体样式 */
+        #faculty-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        /* 教师详情页样式 */
+        .teacher-detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .teacher-detail-content {
+            background-color: white;
+            width: 80%;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            position: relative;
+        }
+        
+        .close-detail {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .close-detail:hover {
+            color: var(--primary-color);
+        }
+        
+        #WspDetailTitle {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        #WspDetailTools {
+            text-align: right;
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+        
+        .WspContent14 {
+            line-height: 1.7;
+        }
+        
+        .WspContent14 p {
+            margin-bottom: 15px;
+        }
+        
+        .WspContent14 img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+        
+        @media (max-width: 768px) {
+            .faculty-item {
+                flex-direction: column;
+            }
+            
+            .faculty-image {
+                width: 100%;
+                min-width: 100%;
+                max-width: 100%;
+                height: auto;
+                min-height: 250px;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .faculty-image img {
+                width: 100%;
+                height: auto;
+                object-fit: cover;
+            }
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .image-slider:hover .slider-arrow {
+            opacity: 1;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-arrow.prev {
+            left: 1rem;
+        }
+
+        .slider-arrow.next {
+            right: 1rem;
+        }
+
+        .slider-images {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slider-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.7s ease-in-out;
+        }
+
+        .slider-image.active {
+            opacity: 1;
+        }
+
+        .slider-count {
+            display: none; /* 隐藏原有的计数器 */
+        }
+
+        .sinc-button-container {
+            text-align: right;
+            margin-top: 1.5rem;
+        }
+
+        .sinc-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .sinc-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* 新闻资讯页面样式 */
+        .news-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .news-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .news-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-date {
+            flex: 0 0 80px;
+            text-align: center;
+            border-right: 2px solid var(--accent-color);
+            padding-right: 1.5rem;
+            margin-right: 1.5rem;
+            padding-top: 5px;
+        }
+
+        .news-date .day {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .news-date .month-year {
+            display: block;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .news-content {
+            flex: 1;
+        }
+
+        .news-content h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .news-content h3 a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .news-content h3 a:hover {
+            color: var(--primary-color);
+        }
+
+        .news-summary {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+            text-indent: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <!-- 只保留语言选择器 -->
+        <select id="language-selector">
+            <option value="cn">简体中文</option>
+            <option value="en">English</option>
+        </select>
+    </nav>
+
+    <!-- 主标题 -->
+    <h1 class="main-title">沈阳农业大学 北方线虫研究所</h1>
+
+    <!-- 主菜单 -->
+    <div class="main-menu">
+        <a href="#" class="menu-item">研究所概况</a>
+        <a href="#" class="menu-item">新闻资讯</a>
+        <a href="#" class="menu-item">师资人才</a>
+        <a href="#" class="menu-item">研究生</a>
+        <a href="#" class="menu-item">线虫标本保藏中心</a>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <div class="content-container">
+        <!-- 轮播图区域 - 默认显示 -->
+        <div id="home-content" class="content-section active">
+            <!-- 轮播图区域 -->
+            <div class="image-slider">
+                <div class="slider-images">
+                    <img src="images/T0 index/ninc1.jpg" alt="轮播图1" class="slider-image active">
+                    <img src="images/T0 index/2025-professor.jpg" alt="轮播图2" class="slider-image">
+                    <img src="images/T0 index/2025-dabianzhao.jpg" alt="轮播图3" class="slider-image">
+                    <img src="images/T0 index/2025-byz1.jpg" alt="轮播图4" class="slider-image">
+                    <img src="images/T0 index/2025-byz2.jpg" alt="轮播图5" class="slider-image">
+                </div>
+                <div class="slider-controls">
+                </div>
+                <button class="slider-arrow prev">&lt;</button>
+                <button class="slider-arrow next">&gt;</button>
+            </div>  
+            
+            <!-- 研究所简介 -->
+            <div class="info-box">
+                <h2>研究所简介</h2>
+                <p>沈阳农业大学北方线虫研究所是中国北方地区专门从事线虫学研究的学术机构，致力于线虫分类学、生态学、分子生物学以及农业害虫防治等领域的研究工作。研究所拥有一支高水平的研究团队，配备先进的研究设备，在国内外线虫学研究领域具有重要影响力。   </p>
+                <p>研究所主要研究方向包括线虫分类与系统发育、植物寄生线虫防控技术、线虫与寄主植物互作等。多年来，研究所承担了国家自然科学基金、国家重点研发计划等多项国家级和省部级科研项目，发表了大量高水平学术论文，为我国农业生产和植物保护做出了重要贡献。</p>
+                <p>研究所还建有沈阳国际线虫标本保藏中心（SINC），收藏了大量珍贵的线虫标本，为线虫分类学研究提供了重要的资源支持。同时，研究所注重人才培养，培养了一批高素质的线虫学专业人才，为我国线虫学研究的发展奠定了坚实基础。</p>
+            </div>
+        </div>
+
+        <!-- 新闻资讯区域 - 默认隐藏 -->
+        <div id="news-content" class="content-section">
+            <div class="info-box">
+                <h2 id="news-title">新闻资讯</h2>
+                <ul class="news-list" id="news-list-container">
+                    <!-- 新闻内容将通过JS动态添加 -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- 师资人才区域 - 默认隐藏 -->
+        <div id="faculty-content" class="content-section">
+            <h2 id="faculty-plant-protection" style="font-size: 1.6rem; color: #388E3C; padding-bottom: 10px; margin-bottom: 25px; margin-top: 15px; border-bottom: 2px solid #8BC34A;">植物保护学院</h2>
+            <!-- 段玉玺教授 -->
+            <div class="faculty-container">
+                <div class="faculty-item">
+                    <div class="faculty-image">
+                        <img data-src="images/T0 index/dyx.jpg" alt="段玉玺教授" class="lazyload">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 id="dyx-name">段玉玺 教授</h3>
+                        <p class="professor-info" id="dyx-info">
+                            <span class="professor-title">段玉玺</span>教授 博士生导师<br>
+                            <span class="info-item">办公地点：线虫楼312室</span>
+                            <span class="info-item">联系方式：Email: <a href="mailto:duanyx6407@163.com" class="email-link">duanyx6407@163.com</a>, <a href="mailto:duanyx@syau.edu.cn" class="email-link">duanyx@syau.edu.cn</a></span>
+                            <span class="info-item">QQ: 1540223737    电话: 13998253910    微信: duanyx6407</span>
+                        </p>
+                        <p id="dyx-desc">沈阳农业大学北方线虫研究所所长，中国植物线虫学专业委员会副主任委员。主要从事大豆与胞囊线虫互作、种子免疫、生物防治和线虫分类等方面研究。主编多部著作，主持国家基金重点项目及面上项目多项，获国家发明授权专利18项，获上海市科技进步一等奖1项，辽宁省科技进步二等奖4项。</p>
+                        <a href="#" class="faculty-more-link" data-teacher="dyx">详情</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 陈立杰教授 -->
+            <div class="faculty-container"> 
+                <div class="faculty-item">
+                    <div class="faculty-image">
+                        <img data-src="images/T0 index/clj.jpg" alt="陈立杰教授" class="lazyload">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 id="clj-name">陈立杰 教授</h3>
+                        <p class="professor-info" id="clj-info">
+                            <span class="professor-title">陈立杰</span>教授 博士生导师<br>
+                            <span class="info-item">办公地点：线虫楼212室</span>
+                            <span class="info-item">联系方式：Email: <a href="mailto:chenlj-0210@syau.edu.cn" class="email-link">chenlj-0210@syau.edu.cn</a></span>
+                            <span class="info-item">QQ: 1009536588    电话: 13889394026</span>
+                        </p>
+                        <p id="clj-desc">辽宁省"线虫病害及生物控制"重点实验室主任，沈阳农业大学北方线虫研究所副所长。长期从事植物病理学的教学工作和植物线虫学与植物病害生物防治学的科研工作。主要利用有益微生物制剂防控植物线虫病害和土传病害，保障粮食果蔬的安全生产。获得省政府科技进步奖二等奖5项，农业部中华神农科技进步奖一等奖1项。</p>
+                        <a href="#" class="faculty-more-link" data-teacher="clj">详情</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 朱晓峰教授 -->
+            <div class="faculty-container">
+                <div class="faculty-item">
+                    <div class="faculty-image">
+                        <img data-src="images/T0 index/zxf.jpg" alt="朱晓峰教授" class="lazyload">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 id="zxf-name">朱晓峰 教授</h3>
+                        <p class="professor-info" id="zxf-info">
+                            <span class="professor-title">朱晓峰</span>教授 博士生导师<br>
+                            <span class="info-item">办公地点：线虫楼218室</span>
+                            <span class="info-item">联系方式：Email: <a href="mailto:syxf2000@syau.edu.cn" class="email-link">syxf2000@syau.edu.cn</a></span>
+                            <span class="info-item">微信: syxf2000</span>
+                        </p>
+                        <p id="zxf-desc">植物病理系教研室主任，中国植物病理学会线虫专业委员会委员，主要为本科生讲授植物病原线虫概论、农业植物病理学等课程。主要从事植物线虫分类学、检测鉴定和植物线虫致病机制方面研究。现招收分子生物学、基因组学方向以及线虫分类学方向的硕士和博士研究生。</p>
+                        <a href="#" class="faculty-more-link" data-teacher="zxf">详情</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 范海燕副教授 -->
+            <div class="faculty-container">
+                <div class="faculty-item">
+                    <div class="faculty-image">
+                        <img data-src="images/T0 index/fhy.jpg" alt="范海燕副教授" class="lazyload">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 id="fhy-name">范海燕 副教授</h3>
+                        <p class="professor-info" id="fhy-info">
+                            <span class="professor-title">范海燕</span>副教授 硕士生导师<br>
+                            <span class="info-item">办公地点：线虫楼210室</span>
+                            <span class="info-item">联系方式：Email: <a href="mailto:fanhaiyan2017@syau.edu.cn" class="email-link">fanhaiyan2017@syau.edu.cn</a></span>
+                            <span class="info-item">QQ: 846576197    电话: 15940596162</span>
+                        </p>
+                        <p id="fhy-desc">主持国家自然科学基金青年基金1项、辽宁省科技厅博士启动科研基金1项、沈阳农业大学引进人才科研基金1项；参加国家自然基金、现代农业产业技术体系专项、农业部公益性行业科研项目、辽宁省省重点研发项目、辽宁省重点实验室项目等多个项目，发表学术论文22篇。参与获国家发明授权专利3项。</p>
+                        <a href="#" class="faculty-more-link" data-teacher="fhy">详情</a>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 id="faculty-science" style="font-size: 1.6rem; color: #388E3C; padding-bottom: 10px; margin-bottom: 25px; margin-top: 15px; border-bottom: 2px solid #8BC34A;">理学院</h2>
+            <!-- 刘晓宇教授 -->
+            <div class="faculty-container">
+                <div class="faculty-item">
+                    <div class="faculty-image">
+                        <img data-src="images/T0 index/lxy.jpg" alt="刘晓宇教授" class="lazyload">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 id="lxy-name">刘晓宇 教授</h3>
+                        <p class="professor-info" id="lxy-info">
+                            <span class="professor-title">刘晓宇</span>教授 硕士生导师<br>
+                            <span class="info-item">办公地点：沈阳农业大学理学院</span>
+                            <span class="info-item">联系方式：Email: <a href="mailto:liuxy@syau.edu.cn" class="email-link">liuxy@syau.edu.cn</a></span>
+                        </p>
+                        <p id="lxy-desc">研究方向为有机合成、生物化学与分子生物学和线虫病害的防治。主持国家重点研发计划子课题、省部级科研及教改课题多项，发表学术论文20余篇，获得省级科技进步二等奖和教学成果奖等多项奖励，授权发明专利9项。《有机化学(III)》课程为省级线上线下混合一流课程。</p>
+                        <a href="#" class="faculty-more-link" data-teacher="lxy">详情</a>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 id="faculty-biotech" style="font-size: 1.6rem; color: #388E3C; padding-bottom: 10px; margin-bottom: 25px; margin-top: 15px; border-bottom: 2px solid #8BC34A;">生物科学技术学院</h2>
+            <!-- 王媛媛讲师 -->
+            <div class="faculty-container">
+                <div class="faculty-item">
+                    <div class="faculty-image">
+                        <img data-src="images/T0 index/wyy.png" alt="王媛媛教授" class="lazyload">
+                    </div>
+                    <div class="faculty-info">
+                        <h3 id="wyy-name">王媛媛 讲师</h3>
+                        <p class="professor-info" id="wyy-info">
+                            <span class="professor-title">王媛媛</span>讲师 硕士生导师<br>
+                            <span class="info-item">办公地点：沈阳农业大学生物科学技术学院</span>
+                            <span class="info-item">联系方式：Email: <a href="mailto:wyuanyuan1225@syau.edu.cn" class="email-link">wyuanyuan1225@syau.edu.cn</a></span>
+                            <span class="info-item">电话: 13898182096</span>
+                        </p>
+                        <p id="wyy-desc">利用根际细菌开展植物病害生物防治，大豆胞囊线虫病和蔬菜根结线虫病的发生和防控，大豆根瘤菌作为生防因子的综合利用。主持国家自然科学基金重点项目下课题和农业农村部良种攻关项目等，获得多项省级科技进步奖，参与多项发明专利和图书编写。</p>
+                        <a href="#" class="faculty-more-link" data-teacher="wyy">详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 教师详情模态框 -->
+        <div class="teacher-detail-modal" id="teacherDetailModal">
+            <div class="teacher-detail-content">
+                <span class="close-detail">&times;</span>
+                <div id="WspDetail">
+                    <h1 id="WspDetailTitle">段玉玺教授</h1>
+                    <div id="vsb_content" class="WspContent14">
+                        <div class="teacher-content" id="teacherContent">
+                            <!-- 这里将根据选择的教师动态加载内容 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 研究生区域 - 默认隐藏 -->
+        <div id="students-content" class="content-section">
+            <div class="info-box">
+                <img data-src="images/2024yanjiusheng.jpg" alt="在读研究生" style="width: 100%; border-radius: 8px; margin-bottom: 2rem;" class="lazyload">
+                <h2>研究生教育</h2>
+                <p>北方线虫研究所致力于培养高素质的线虫学专业研究生人才。研究所开设的研究生课程包括线虫分类学、线虫系统发育、线虫生态学、植物寄生线虫学等多门课程，为研究生提供全面的学科知识和研究技能培训。</p>
+            </div>
+        </div>
+        
+        <!-- SINC区域 - 默认隐藏 -->
+        <div id="sinc-content" class="content-section">
+            <div class="info-box">
+                <h2>线虫标本保藏中心(SINC)</h2>
+                <p>沈阳国际线虫标本保藏中心始建于1981年，2005年受科技部国家寄生虫种质资源平合项目的支持，重点开展植物寄生线虫种质资源的收集、整理与保藏等工作。本中心收集和保藏了引起全世界重大植物病害的重要线虫标本，包括胞囊线虫、根结线虫、根腐线虫、茎线虫、滑刃线虫和松材线虫等，该中心是世界各国线虫分类学家及线虫标本保藏中心交流与合作的平台，将为世界线虫病害研究提供优质线虫标本保藏设施，为重要的植物线虫识别与鉴定服务提供技术支持。</p>
+                <div class="sinc-button-container">
+                    <a href="index.html" class="sinc-button" id="sinc-enter-button">点击进入-沈阳国际标准保藏中心</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>联系方式</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 地址：辽宁省沈阳市沈河区东陵路120号</p>
+                <p><i class="fas fa-envelope"></i> 邮箱：nematology@syau.edu.cn</p>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <div class="social-links">
+                    <a href="#" id="official-wechat-link"><i class="fab fa-weixin"></i> 官方微信</a><br>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 沈阳农业大学北方线虫研究所 版权所有
+        </div>
+    </footer>
+
+    <!-- 官方微信二维码弹窗 -->
+    <div id="wechat-modal" style="display:none; position:fixed; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; padding:32px 24px 24px 24px; box-shadow:0 4px 24px rgba(0,0,0,0.2); position:relative; text-align:center; max-width:90vw;">
+            <span id="wechat-modal-close" style="position:absolute; right:16px; top:10px; font-size:28px; color:#888; cursor:pointer;">&times;</span>
+            <div id="wechat-modal-title" style="margin-bottom:16px; font-size:1.2rem; font-weight:600;">官方微信公众号</div>
+            <img src="images/wechat-qrcode.png" alt="官方微信二维码" style="width:220px; max-width:60vw; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+            <div id="wechat-modal-tip" style="margin-top:12px; color:#666; font-size:0.95rem;">请使用微信扫码关注</div>
+        </div>
+    </div>
+
+    <!-- JavaScript文件 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 内容区域切换
+            const menuItems = document.querySelectorAll('.menu-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            const targetSectionsMap = {
+                0: 'home-content',       // 研究所概况
+                1: 'news-content',       // 新闻资讯
+                2: 'faculty-content',    // 师资人才
+                3: 'students-content',   // 研究生
+                4: 'sinc-content'        // SINC
+            };
+            const sectionIds = Object.values(targetSectionsMap);
+
+            function showSection(sectionIdToShow) {
+                // 如果没有提供有效的 sectionId，则默认为主页
+                if (!sectionIdToShow || !sectionIds.includes(sectionIdToShow)) {
+                    sectionIdToShow = 'home-content';
+                }
+
+                // 首先停用所有板块和菜单项
+                contentSections.forEach(section => section.classList.remove('active'));
+                menuItems.forEach(item => item.classList.remove('active'));
+
+                // 激活目标板块及其菜单项
+                const section = document.getElementById(sectionIdToShow);
+                if (section) {
+                    section.classList.add('active');
+                }
+                const menuIndex = sectionIds.indexOf(sectionIdToShow);
+                if (menuIndex > -1 && menuItems[menuIndex]) {
+                    menuItems[menuIndex].classList.add('active');
+                }
+            }
+
+            menuItems.forEach((item, index) => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault(); // 阻止链接默认行为
+                    const targetId = targetSectionsMap[index];
+                    if (targetId) {
+                        showSection(targetId);
+                        // 使用一个此页面独有的键，以避免与其他页面冲突
+                        localStorage.setItem('activeT0SectionId', targetId);
+                    }
+                });
+            });
+
+            // 页面加载时，恢复激活的板块
+            const savedSectionId = localStorage.getItem('activeT0SectionId');
+            showSection(savedSectionId);
+            
+            // 图片懒加载功能
+            const lazyImages = document.querySelectorAll('.lazyload');
+            if ("IntersectionObserver" in window) {
+                let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            let lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src;
+                            lazyImage.classList.remove("lazyload");
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            } else {
+                // Fallback for older browsers
+                let lazyLoad = function() {
+                    lazyImages.forEach(function(lazyImage) {
+                        if (lazyImage.getBoundingClientRect().top <= window.innerHeight && lazyImage.getBoundingClientRect().bottom >= 0 && getComputedStyle(lazyImage).display !== "none") {
+                            lazyImage.src = lazyImage.dataset.src;
+                            lazyImage.classList.remove("lazyload");
+                        }
+                    });
+                };
+                document.addEventListener("scroll", lazyLoad);
+                window.addEventListener("resize", lazyLoad);
+                window.addEventListener("orientationchange", lazyLoad);
+            }
+            
+            // 轮播图功能
+            const slider = document.querySelector('.image-slider');
+            if (slider) {
+                const images = slider.querySelectorAll('.slider-image');
+                const sliderControls = slider.querySelector('.slider-controls');
+                const prevBtn = slider.querySelector('.slider-arrow.prev');
+                const nextBtn = slider.querySelector('.slider-arrow.next');
+                let currentIndex = 0;
+                let autoPlayInterval;
+                const dots = [];
+
+                // 动态创建小圆点
+                images.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.classList.add('slider-dot');
+                    dot.addEventListener('click', () => {
+                        updateSlider(index);
+                    });
+                    sliderControls.appendChild(dot);
+                    dots.push(dot);
+                });
+
+                function updateSlider(index, transition = true) {
+                    if (!transition) {
+                        images.forEach(img => img.style.transition = 'none');
+                    } else {
+                        images.forEach(img => img.style.transition = 'opacity 0.7s ease-in-out');
+                    }
+
+                    images.forEach(img => img.classList.remove('active'));
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    
+                    images[index].classList.add('active');
+                    dots[index].classList.add('active');
+                    currentIndex = index;
+                }
+
+                function nextSlide() {
+                    let nextIndex = (currentIndex + 1) % images.length;
+                    updateSlider(nextIndex);
+                }
+
+                function prevSlide() {
+                    let prevIndex = (currentIndex - 1 + images.length) % images.length;
+                    updateSlider(prevIndex);
+                }
+
+                function startAutoPlay() {
+                    stopAutoPlay(); // 先停止任何正在进行的轮播
+                    autoPlayInterval = setInterval(nextSlide, 5000);
+                }
+
+                function stopAutoPlay() {
+                    clearInterval(autoPlayInterval);
+                }
+
+                if(prevBtn && nextBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        prevSlide();
+                        startAutoPlay(); // 重置自动播放计时器
+                    });
+                    nextBtn.addEventListener('click', () => {
+                        nextSlide();
+                        startAutoPlay(); // 重置自动播放计时器
+                    });
+                }
+
+                slider.addEventListener('mouseenter', stopAutoPlay);
+                slider.addEventListener('mouseleave', startAutoPlay);
+
+                updateSlider(0); // 初始化
+                startAutoPlay();
+            }
+            
+            // 语言切换功能
+            const languageSelector = document.getElementById('language-selector');
+            if (languageSelector) {
+                languageSelector.addEventListener('change', function() {
+                    const selectedLanguage = this.value;
+                    // 保存语言偏好到本地存储
+                    localStorage.setItem('preferredLanguage', selectedLanguage);
+                    // 切换语言（此处可以添加实际的语言切换逻辑）
+                    updatePageLanguage(selectedLanguage);
+                });
+            }
+            
+            function updatePageLanguage(language) {
+                console.log('语言切换为:', language);
+                
+                const translations = {
+                    cn: {
+                        title: '沈阳农业大学 北方线虫研究所',
+                        menu: {
+                            overview: '研究所概况',
+                            news: '新闻资讯',
+                            faculty: '师资人才',
+                            students: '研究生',
+                            sinc: '线虫标本保藏中心'
+                        },
+                        intro: {
+                            title: '研究所简介',
+                            p1: '沈阳农业大学北方线虫研究所是中国北方地区专门从事线虫学研究的学术机构，致力于线虫分类学、生态学、分子生物学以及农业害虫防治等领域的研究工作。研究所拥有一支高水平的研究团队，配备先进的研究设备，在国内外线虫学研究领域具有重要影响力。',
+                            p2: '研究所主要研究方向包括线虫分类与系统发育、植物寄生线虫防控技术、线虫与寄主植物互作等。多年来，研究所承担了国家自然科学基金、国家重点研发计划等多项国家级和省部级科研项目，发表了大量高水平学术论文，为我国农业生产和植物保护做出了重要贡献。',
+                            p3: '研究所还建有沈阳国际线虫标本保藏中心（SINC），收藏了大量珍贵的线虫标本，为线虫分类学研究提供了重要的资源支持。同时，研究所注重人才培养，培养了一批高素质的线虫学专业人才，为我国线虫学研究的发展奠定了坚实基础。'
+                        },
+                
+                        faculty: {
+                            title: '师资人才',
+                            more: '详情',
+                            plant_protection: '植物保护学院',
+                            science: '理学院',
+                            biotech: '生物科学技术学院'
+                        },
+                        faculty_details: {
+                            dyx: {
+                                name: '段玉玺 教授',
+                                info: `<span class="professor-title">段玉玺</span>教授 博士生导师<br><span class="info-item">办公地点：线虫楼312室</span><span class="info-item">联系方式：Email: <a href="mailto:duanyx6407@163.com" class="email-link">duanyx6407@163.com</a>, <a href="mailto:duanyx@syau.edu.cn" class="email-link">duanyx@syau.edu.cn</a></span><span class="info-item">QQ: 1540223737    电话: 13998253910    微信: duanyx6407</span>`,
+                                desc: `沈阳农业大学北方线虫研究所所长，中国植物线虫学专业委员会副主任委员。主要从事大豆与胞囊线虫互作、种子免疫、生物防治和线虫分类等方面研究。主编多部著作，主持国家基金重点项目及面上项目多项，获国家发明授权专利18项，获上海市科技进步一等奖1项，辽宁省科技进步二等奖4项。`
+                            },
+                            clj: {
+                                name: '陈立杰 教授',
+                                info: `<span class="professor-title">陈立杰</span>教授 博士生导师<br><span class="info-item">办公地点：线虫楼212室</span><span class="info-item">联系方式：Email: <a href="mailto:chenlj-0210@syau.edu.cn" class="email-link">chenlj-0210@syau.edu.cn</a></span><span class="info-item">QQ: 1009536588    电话: 13889394026</span>`,
+                                desc: `辽宁省"线虫病害及生物控制"重点实验室主任，沈阳农业大学北方线虫研究所副所长。长期从事植物病理学的教学工作和植物线虫学与植物病害生物防治学的科研工作。主要利用有益微生物制剂防控植物线虫病害和土传病害，保障粮食果蔬的安全生产。获得省政府科技进步奖二等奖5项，农业部中华神农科技进步奖一等奖1项。`
+                            },
+                            zxf: {
+                                name: '朱晓峰 教授',
+                                info: `<span class="professor-title">朱晓峰</span>教授 博士生导师<br><span class="info-item">办公地点：线虫楼218室</span><span class="info-item">联系方式：Email: <a href="mailto:syxf2000@syau.edu.cn" class="email-link">syxf2000@syau.edu.cn</a></span><span class="info-item">微信: syxf2000</span>`,
+                                desc: `植物病理系教研室主任，中国植物病理学会线虫专业委员会委员，主要为本科生讲授植物病原线虫概论、农业植物病理学等课程。主要从事植物线虫分类学、检测鉴定和植物线虫致病机制方面研究。现招收分子生物学、基因组学方向以及线虫分类学方向的硕士和博士研究生。`
+                            },
+                            fhy: {
+                                name: '范海燕 副教授',
+                                info: `<span class="professor-title">范海燕</span>副教授 硕士生导师<br><span class="info-item">办公地点：线虫楼210室</span><span class="info-item">联系方式：Email: <a href="mailto:fanhaiyan2017@syau.edu.cn" class="email-link">fanhaiyan2017@syau.edu.cn</a></span><span class="info-item">QQ: 846576197    电话: 15940596162</span>`,
+                                desc: `主持国家自然科学基金青年基金1项、辽宁省科技厅博士启动科研基金1项、沈阳农业大学引进人才科研基金1项；参加国家自然基金、现代农业产业技术体系专项、农业部公益性行业科研项目、辽宁省省重点研发项目、辽宁省重点实验室项目等多个项目，发表学术论文22篇。参与获国家发明授权专利3项。`
+                            },
+                            lxy: {
+                                name: '刘晓宇 教授',
+                                info: `<span class="professor-title">刘晓宇</span>教授 硕士生导师<br><span class="info-item">办公地点：沈阳农业大学理学院</span><span class="info-item">联系方式：Email: <a href="mailto:liuxy@syau.edu.cn" class="email-link">liuxy@syau.edu.cn</a></span>`,
+                                desc: `研究方向为有机合成、生物化学与分子生物学和线虫病害的防治。主持国家重点研发计划子课题、省部级科研及教改课题多项，发表学术论文20余篇，获得省级科技进步二等奖和教学成果奖等多项奖励，授权发明专利9项。《有机化学(III)》课程为省级线上线下混合一流课程。`
+                            },
+                            wyy: {
+                                name: '王媛媛 讲师',
+                                info: `<span class="professor-title">王媛媛</span>讲师 硕士生导师<br><span class="info-item">办公地点：沈阳农业大学生物科学技术学院</span><span class="info-item">联系方式：Email: <a href="mailto:wyuanyuan1225@syau.edu.cn" class="email-link">wyuanyuan1225@syau.edu.cn</a></span><span class="info-item">电话: 13898182096</span>`,
+                                desc: `利用根际细菌开展植物病害生物防治，大豆胞囊线虫病和蔬菜根结线虫病的发生和防控，大豆根瘤菌作为生防因子的综合利用。主持国家自然科学基金重点项目下课题和农业农村部良种攻关项目等，获得多项省级科技进步奖，参与多项发明专利和图书编写。`
+                            }
+                        },
+                        students: {
+                            title: '研究生教育',
+                            content: '北方线虫研究所致力于培养高素质的线虫学专业研究生人才。研究所开设的研究生课程包括线虫分类学、线虫系统发育、线虫生态学、植物寄生线虫学等多门课程，为研究生提供全面的学科知识和研究技能培训。'
+                        },
+                        sinc: {
+                            title: '线虫标本保藏中心(SINC)',
+                            content: '沈阳国际线虫标本保藏中心始建于1981年，2005年受科技部国家寄生虫种质资源平合项目的支持，重点开展植物寄生线虫种质资源的收集、整理与保藏等工作。本中心收集和保藏了引起全世界重大植物病害的重要线虫标本，包括胞囊线虫、根结线虫、根腐线虫、茎线虫、滑刃线虫和松材线虫等，该中心是世界各国线虫分类学家及线虫标本保藏中心交流与合作的平台，将为世界线虫病害研究提供优质线虫标本保藏设施，为重要的植物线虫识别与鉴定服务提供技术支持。',
+                            buttonText: '点击进入-沈阳国际标本保藏中心'
+                        },
+                        footer: {
+                            contact: '联系方式',
+                            address: '地址：辽宁省沈阳市沈河区东陵路120号',
+                            email: '邮箱：nematology@syau.edu.cn',
+                            follow: '关注我们',
+                            wechat: '官方微信',
+                            copyright: '© 2025 沈阳农业大学北方线虫研究所 版权所有'
+                        }
+                    },
+                    en: {
+                        title: 'Northern Nematology Research Institute, Shenyang Agricultural University',
+                        menu: {
+                            overview: 'Overview',
+                            news: 'News & Updates',
+                            faculty: 'Faculty',
+                            students: 'Graduate Students',
+                            sinc: 'SINC'
+                        },
+                        intro: {
+                            title: 'Institute Introduction',
+                            p1: 'The Northern Nematology Research Institute of Shenyang Agricultural University is an academic institution specializing in nematology research in northern China, dedicated to the research in nematode taxonomy, ecology, molecular biology, and agricultural pest control. The institute has a high-level research team, equipped with advanced research equipment, and has an important influence in the field of nematology research at home and abroad.',
+                            p2: 'The main research directions of the institute include nematode taxonomy and phylogeny, control technology for plant-parasitic nematodes, and interactions between nematodes and host plants. Over the years, the institute has undertaken numerous national and provincial scientific research projects, such as the National Natural Science Foundation of China and the National Key R&D Program. It has published a large number of high-level academic papers, making significant contributions to agricultural production and plant protection in China.',
+                            p3: 'The institute has also established the Shenyang International Nematode Collection (SINC), which houses a large number of valuable nematode specimens, providing crucial resources for nematode taxonomy research. At the same time, the institute focuses on talent cultivation, having trained numerous high-quality professionals in nematology and laying a solid foundation for the development of nematology research in China.'
+                        },
+                        news: {
+                            title: 'News & Updates',
+                            item1: {
+                                title: 'The research institute has successfully completed the defense conference for the graduating class of 2025',
+                                summary: 'On June 8, 2025, our institute successfully completed the defense conference for the graduating class of 2025. A total of 10 full-time graduate students and 2 part-time graduate students successfully completed their defense, including 1 doctoral student and 11 master students.',
+                                monthYear: 'June 2025'
+                            }
+                        },
+                        faculty: {
+                            title: 'Faculty',
+                            more: 'Details',
+                            plant_protection: 'College of Plant Protection',
+                            science: 'College of Science',
+                            biotech: 'College of Bioscience and Biotechnology'
+                        },
+                        faculty_details: {
+                            dyx: {
+                                name: 'Yuxi Duan, Professor',
+                                info: `<span class="professor-title">Yuxi Duan</span>Professor, Doctoral Supervisor<br><span class="info-item">Office: Room 312, Nematology Building</span><span class="info-item">Contact: Email: <a href="mailto:duanyx6407@163.com" class="email-link">duanyx6407@163.com</a>, <a href="mailto:duanyx@syau.edu.cn" class="email-link">duanyx@syau.edu.cn</a></span><span class="info-item">QQ: 1540223737    Phone: 13998253910    WeChat: duanyx6407</span>`,
+                                desc: `Director of the Northern Nematology Research Institute, Shenyang Agricultural University, and Vice Chairman of the Chinese Society of Plant Nematologists. His research focuses on soybean-cyst nematode interactions, seed immunity, biological control, and nematode taxonomy. He has edited multiple books, led several key and general projects of the National Natural Science Foundation, holds 18 national invention patents, and has received a first prize for Shanghai Municipal Science and Technology Progress Award and four second prizes for Liaoning Provincial Science and Technology Progress Award.`
+                            },
+                            clj: {
+                                name: 'Lijie Chen, Professor',
+                                info: `<span class="professor-title">Lijie Chen</span>Professor, Doctoral Supervisor<br><span class="info-item">Office: Room 212, Nematology Building</span><span class="info-item">Contact: Email: <a href="mailto:chenlj-0210@syau.edu.cn" class="email-link">chenlj-0210@syau.edu.cn</a></span><span class="info-item">QQ: 1009536588    Phone: 13889394026</span>`,
+                                desc: `Director of Liaoning Provincial Key Laboratory of "Nematode Diseases and Biocontrol", and Deputy Director of the Northern Nematology Research Institute, Shenyang Agricultural University. She has long been engaged in teaching plant pathology and research in plant nematology and biocontrol of plant diseases. Her work focuses on using beneficial microbial agents to control plant nematode and soil-borne diseases to ensure food and vegetable production safety. She has received five second prizes for Provincial Government Science and Technology Progress Award and one first prize for the Ministry of Agriculture's Shennong Science and Technology Progress Award.`
+                            },
+                            zxf: {
+                                name: 'Xiaofeng Zhu, Professor',
+                                info: `<span class="professor-title">Xiaofeng Zhu</span>Professor, Doctoral Supervisor<br><span class="info-item">Office: Room 218, Nematology Building</span><span class="info-item">Contact: Email: <a href="mailto:syxf2000@syau.edu.cn" class="email-link">syxf2000@syau.edu.cn</a></span><span class="info-item">WeChat: syxf2000</span>`,
+                                desc: `Head of the Department of Plant Pathology, and a committee member of the Nematology Professional Committee of the Chinese Society for Plant Pathology. He mainly teaches courses such as "Introduction to Plant Pathogenic Nematodes" and "Agricultural Plant Pathology" for undergraduates. His research focuses on plant nematode taxonomy, detection and identification, and pathogenesis mechanisms of plant nematodes. He is currently recruiting master's and doctoral students in molecular biology, genomics, and nematode taxonomy.`
+                            },
+                            fhy: {
+                                name: 'Haiyan Fan, Associate Professor',
+                                info: `<span class="professor-title">Haiyan Fan</span>Associate Professor, Master's Supervisor<br><span class="info-item">Office: Room 210, Nematology Building</span><span class="info-item">Contact: Email: <a href="mailto:fanhaiyan2017@syau.edu.cn" class="email-link">fanhaiyan2017@syau.edu.cn</a></span><span class="info-item">QQ: 846576197    Phone: 15940596162</span>`,
+                                desc: `She has led one National Natural Science Foundation Youth Fund project, one Liaoning Provincial Department of Science and Technology Doctoral Research Start-up Fund project, and one Shenyang Agricultural University Introduced Talent Research Fund project. She has participated in various projects including the National Natural Science Foundation, modern agricultural industry technology system projects, and provincial key R&D projects, publishing 22 academic papers and participating in 3 national invention patents.`
+                            },
+                            lxy: {
+                                name: 'Xiaoyu Liu, Professor',
+                                info: `<span class="professor-title">Xiaoyu Liu</span>Professor, Master's Supervisor<br><span class="info-item">Office: College of Science, Shenyang Agricultural University</span><span class="info-item">Contact: Email: <a href="mailto:liuxy@syau.edu.cn" class="email-link">liuxy@syau.edu.cn</a></span>`,
+                                desc: `Her research interests include organic synthesis, biochemistry and molecular biology, and nematode disease control. She has led sub-projects of national key R&D plans and multiple provincial/ministerial research and teaching reform projects, published over 20 academic papers, received several awards including a provincial second prize for science and technology progress, and holds 9 invention patents. The "Organic Chemistry (III)" course is a provincial first-class online and offline hybrid course.`
+                            },
+                            wyy: {
+                                name: 'Yuanyuan Wang, Lecturer',
+                                info: `<span class="professor-title">Yuanyuan Wang</span>Lecturer, Master's Supervisor<br><span class="info-item">Office: College of Biological Science and Technology, Shenyang Agricultural University</span><span class="info-item">Contact: Email: <a href="mailto:wyuanyuan1225@syau.edu.cn" class="email-link">wyuanyuan1225@syau.edu.cn</a></span><span class="info-item">Phone: 13898182096</span>`,
+                                desc: `Her research focuses on using rhizobacteria for biocontrol of plant diseases, the occurrence and control of soybean cyst nematode and vegetable root-knot nematode, and the comprehensive utilization of soybean rhizobia as biocontrol agents. She has led sub-projects of the National Natural Science Foundation's key projects and projects from the Ministry of Agriculture and Rural Affairs, won multiple provincial science and technology progress awards, and participated in several invention patents and book publications.`
+                            }
+                        },
+                        students: {
+                            title: 'Graduate Education',
+                            content: 'The Northern Nematology Research Institute is dedicated to cultivating high-quality graduate students in nematology. Its graduate program includes courses in nematode taxonomy, phylogeny, ecology, and plant-parasitic nematology, providing students with comprehensive subject knowledge and research skills.'
+                        },
+                        sinc: {
+                            title: 'Shenyang International Nematode Collection (SINC)',
+                            content: 'The Shenyang internationa Nematode Collection was founded in 1981 and was supported by the Natonal Parasitic Resources Center Project of the Ministry of Science and Technology of the China in 2005,focusing on the collection, sorting and preservation of plant parasitic nematode specimen resources. The center collects and preserves impotant nematode specimens that cause important plant diseases, arround the word, including cyst nematodes, root-knot nematodes,root rot nematodes,stem nematodes,leaf nematodates, and pine wood nematodes.The center communicates and cooperates with nematode taxonomists and nematode specimen collection centers around the world,it provides a high-quality nematode specimen collection platform for nematode disease research,and provides technical support for the idenlification of plant parasitic nematodes.',
+                            buttonText: 'Click to enter - SINC'
+                        },
+                        footer: {
+                            contact: 'Contact',
+                            address: 'Address: 120 Dongling Road, Shenhe District, Shenyang, Liaoning Province',
+                            email: 'Email: nematology@syau.edu.cn',
+                            follow: 'Follow Us',
+                            wechat: 'Official WeChat',
+                            copyright: '© 2025 Northern Nematology Research Institute, Shenyang Agricultural University. All Rights Reserved'
+                        }
+                    }
+                };
+                
+                const texts = translations[language] || translations.cn;
+                
+                // 更新标题
+                document.title = texts.title;
+                document.querySelector('.main-title').textContent = texts.title;
+                
+                // 更新菜单
+                const menuItems = document.querySelectorAll('.menu-item');
+                menuItems[0].textContent = texts.menu.overview;
+                menuItems[1].textContent = texts.menu.news;
+                menuItems[2].textContent = texts.menu.faculty;
+                menuItems[3].textContent = texts.menu.students;
+                menuItems[4].textContent = texts.menu.sinc;
+                
+                // 更新研究所简介
+                const homeContent = document.getElementById('home-content');
+                if (homeContent) {
+                    const infoBox = homeContent.querySelector('.info-box');
+                    if (infoBox) {
+                        infoBox.querySelector('h2').textContent = texts.intro.title;
+                        const paragraphs = infoBox.querySelectorAll('p');
+                        if (paragraphs.length >= 3) {
+                            paragraphs[0].textContent = texts.intro.p1;
+                            paragraphs[1].textContent = texts.intro.p2;
+                            paragraphs[2].textContent = texts.intro.p3;
+                        }
+                    }
+                }
+                
+               
+                
+                // 更新师资人才
+                const facultyContent = document.getElementById('faculty-content');
+                if (facultyContent) {
+                    const moreLinks = facultyContent.querySelectorAll('.faculty-more-link');
+                    moreLinks.forEach(link => {
+                        link.textContent = texts.faculty.more;
+                    });
+
+                    document.getElementById('faculty-plant-protection').textContent = texts.faculty.plant_protection;
+                    document.getElementById('faculty-science').textContent = texts.faculty.science;
+                    document.getElementById('faculty-biotech').textContent = texts.faculty.biotech;
+
+                    const facultyDetails = texts.faculty_details;
+                    if (facultyDetails) {
+                        for (const key in facultyDetails) {
+                            const nameEl = document.getElementById(`${key}-name`);
+                            const infoEl = document.getElementById(`${key}-info`);
+                            const descEl = document.getElementById(`${key}-desc`);
+                            if (nameEl) nameEl.innerHTML = facultyDetails[key].name;
+                            if (infoEl) infoEl.innerHTML = facultyDetails[key].info;
+                            if (descEl) descEl.textContent = facultyDetails[key].desc;
+                        }
+                    }
+                }
+                
+                // 更新研究生内容
+                const studentsContent = document.getElementById('students-content');
+                if (studentsContent) {
+                    const infoBox = studentsContent.querySelector('.info-box');
+                    if (infoBox) {
+                        infoBox.querySelector('h2').textContent = texts.students.title;
+                        infoBox.querySelector('p').textContent = texts.students.content;
+                    }
+                }
+                
+                // 更新SINC内容
+                const sincContent = document.getElementById('sinc-content');
+                if (sincContent) {
+                    const infoBox = sincContent.querySelector('.info-box');
+                    if (infoBox) {
+                        infoBox.querySelector('h2').textContent = texts.sinc.title;
+                        infoBox.querySelector('p').textContent = texts.sinc.content;
+                        const sincButton = document.getElementById('sinc-enter-button');
+                        if (sincButton) {
+                            sincButton.textContent = texts.sinc.buttonText;
+                        }
+                    }
+                }
+                
+                // 更新页脚
+                const footerSections = document.querySelectorAll('.footer-section h3');
+                footerSections[0].textContent = texts.footer.contact;
+                footerSections[1].textContent = texts.footer.follow;
+                
+                const contactInfo = document.querySelectorAll('.footer-section p');
+                contactInfo[0].innerHTML = `<i class="fas fa-map-marker-alt"></i> ${texts.footer.address}`;
+                contactInfo[1].innerHTML = `<i class="fas fa-envelope"></i> ${texts.footer.email}`;
+
+                var wechatLink = document.getElementById('official-wechat-link');
+                if (wechatLink) 
+                {
+                    wechatLink.innerHTML = `<i class="fab fa-weixin"></i> ${texts.footer.wechat}`;
+                }
+
+                document.querySelector('.copyright').textContent = texts.footer.copyright;
+
+                // 更新官方微信
+                var wechatLink = document.getElementById('official-wechat-link');
+                if (wechatLink) {
+                    wechatLink.innerHTML = `<i class="fab fa-weixin"></i> ${texts.footer.wechat}`;
+                }
+                // 更新官方微信弹窗内容
+                const wechatModalTitle = document.getElementById('wechat-modal-title');
+                const wechatModalTip = document.getElementById('wechat-modal-tip');
+                if (wechatModalTitle && wechatModalTip) {
+                    if (language === 'en') {
+                        wechatModalTitle.textContent = 'Official WeChat Account';
+                        wechatModalTip.textContent = 'Scan with WeChat to follow';
+                    } else {
+                        wechatModalTitle.textContent = '官方微信公众号';
+                        wechatModalTip.textContent = '请使用微信扫码关注';
+                    }
+                }
+            }
+            
+            // 设置默认语言
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'cn';
+            if (languageSelector) {
+                languageSelector.value = savedLanguage;
+            }
+            updatePageLanguage(savedLanguage);
+            
+            // 教师详情页功能
+            const moreLinks = document.querySelectorAll('.faculty-more-link');
+            const modal = document.getElementById('teacherDetailModal');
+            const closeBtn = document.querySelector('.close-detail');
+            
+            // 教师详情内容库
+            const teacherDetails = {
+                'dyx': {
+                    name: '段玉玺教授',
+                    content: `
+                    <div class="v_news_content">
+                        <p style="text-align: center;"><img src="images/T0 index/dyx.jpg" style="max-width: 200px; max-height: 280px; width: auto; height: auto;"></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">段玉玺 教授</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"> 博士生导师</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">办公地点：线虫楼<span lang="EN-US">312</span>室</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">联系方式：<span lang="EN-US">Email: <span style="color: rgb(5, 99, 193);">duanyx6407@163.com</span>, </span></span><span lang="EN-US"><a href="mailto:duanyx@syu.edu.cn"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"><span style="color: rgb(5, 99, 193);">duanyx@syau.edu.cn</span></span></a></span> </p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">QQ: 1540223737 &nbsp; &nbsp;</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">电话：<span lang="EN-US">13998253910 &nbsp; &nbsp;</span></span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">微信：<span lang="EN-US">duanyx6407</span></span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">个人简介</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">沈阳农业大学北方线虫研究所所长，中国植物线虫学专业委员会副主任委员，中国植保学会理事，中国作物学会大豆专业委员会理事，中国植物生产类教学指导委员会委员，国家自然科学基金重大项目和二审项目会评专家，国家科技进步奖会评专家，沈阳市政协常委，九三学社沈阳市委员会副主任委员。为本科生讲授普通植物病理学、植保专业教育与社会需求等课程，硕士和博士研究生讲授植物线虫学、植物保护研究进展等课程。主要从事大豆与胞囊线虫互作、种子免疫、生物防治和线虫分类等方面研究。。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">主编《植物线虫学》、《植物病虫害防治》、《植物线虫病害防治》、《大豆病虫草害防治技术》、《大豆胞囊线虫病及其防治》和《英汉韩日农业生命科学词汇》等著作。主持国家基金重点项目1项；面上项目4项。主持科技部、农业部农业科技成果转化资金项目各1项。获国家发明授权专利18项。获上海市科技进步一等奖1项，辽宁省科技进步二等奖4项。</p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">受教育经历</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">·1991/09-1994/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，博士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">·1986/09-1989/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，硕士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">·1982/09-1986/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护系，学士</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">研究工作经历</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">1989</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">1993</span>年 沈阳农业大学植物保护系 植物病理学助教</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">1993</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">1996</span>年 沈阳农业大学植物保护系 植物病理学讲师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">1997</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">1998</span>年 韩国庆北大学植物病理学系 博士后研究</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">1996</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">1999</span>年 沈阳农业大学植物保护系 植物病理学副教授，硕士生导师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">1999</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至今 沈阳农业大学植物保护学院 植物病理学 教授， 博士研究生导师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">2001</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年10月至<span lang="EN-US">2008</span>年12月 兼任沈阳农业大学图书馆馆长</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">2004</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年-<span lang="EN-US">2005</span>年 加拿大麦吉尔大学植物科学系 访问学者</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">2007</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至今 任国家大豆产业技术体系大豆线虫防控岗位科学家</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">2008</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年1月至<span lang="EN-US">2019</span>年6月 兼任沈阳农业大学教务处处长</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">2012</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至今 沈阳农业大学植物保护学院 植物病理学 二级教授</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">2017</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">2019</span>年 沈阳农业大学植物保护一级学科带头人</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">2018</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年6月至今 兼任沈阳农业大学继续教育学院院长</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">发表论文和著作（其中#为并列第一作者，*为通讯作者）</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">1. Chen，Xi, Shuang Li，Xuebing Zhao，Xiaofeng Zhu，Yuanyuan Wang，Yuanhu Xuan，Xiaoyu Liu，Haiyan Fan，Lijie Chen，Yuxi Duan*.2020. Modulation of (homo)glutathione metabolism and H2O2 accumulation during soybean cyst nematode infections in susceptible and resistant soybean cultivars. International Journal of Molecular Sciences, 21(2), 388；</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">2. Lei, Piao, Bing Han, Yuanyuan Wang, Xiaofeng Zhu, Yuanhu Xuan, Xiaoyu Liu, Haiyan Fan, Lijie Chen and Yuxi Duan*. Identification of MicroRNAs That Respond to Soybean Cyst Nematode Infection in Early Stages in Resistant and Susceptible Soybean Cultivars. International Journal of Molecular Sciences, 2019, 20, 5634.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">3. Zhao, Jing, Dan Liu, Yuanyuan Wang, Xiaofeng Zhu, Yuanhu Xuan, Xiaoyu Liu, Haiyan Fan, Lijie Chen, Yuxi Duan*. Biocontrol Potential of Microbacterium maritypicum Sneb159 against Heterodera glycines. Pest Management Science. 2019;75:3381–3391</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">4. Zhao, Jing, Dan Liu, Yuanyuan Wang, Xiaofeng Zhu, Lijie Chen, Yuxi Duan*. 2019. Evaluation of Bacillus aryabhattai Sneb517 for control of Heterodera glycines in soybean. Biological Control,104147. doi: 10.1016 /j.biocontrol. 2019. 104147</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">5. Li, S. , Y. Chen, X. Zhu, Y. Wang, K.-H. Jung, L. Chen, Y. Xuan, and Y. Duan*. 2018. The transcriptomic changes of Huipizhi Heidou (Glycine max), a nematode-resistant black soybean during Heterodera glycines race 3 infection. Journal Plant Physiology 220 (2018) 96-104. (IF:2.833)</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">6.Liu, D., L. Chen, X. Zhu, Y. Wang, Y. Xuan, X. Liu, L. Chen, and Y. Duan*, 2018. Klebsiella pneumoniae SnebYK Mediates Resistance against Heterodera glycines and Promotes Soybean Growth. Frontiers in Microbiology 9 (2018) 1134.</p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">7.Kang, W., X. Zhu, Y. Wang, L. Chen, and Y. Duan*. 2018. Transcriptomic and metabolomics analyses reveal that bacteria promote plant defense during infection of soybean cyst nematode in soybean. BMC plant biology.18 (2018) 86.</p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">8.Feng,Y., D. Wang, D. Xiao, T.J. Pereira, Y. Xuan, Y. Wang. Liu, L. Chen, Y. Duan, and X. Zhu*. 2018.Cactodera chenopodiae (Nematoda: Heteroderidae), a new species of cyst nematode parasitizing common lambsquarter (Chenopodium album) in Liaoning, China. Zootaxa 4407 (2018) 361-375.</p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">9. Wu,X., X. Zhu, Y. Wang, X. Liu, L. Chen, and Y. Duan*. The cold tolerance of the northern root-knot nematode, Meloidogyne hapla. PloS one 13 (2018) e0190531.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">10. 陈宇,李爽,陈立杰,王媛媛,朱晓峰,刘晓宇,段玉玺*.抑制谷胱甘肽合成对大豆胞囊线虫发育的影响[J].中国油料作物学报,2018,40(02):284-289.</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">主持和参加科研课题</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 农业部，现代农业产业技术体系岗位科学家专项，nycytx-004，大豆线虫病防控，2016/01-2020/12，在研，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 国家自然科学基金委员会，重点项目，31330063，小黑豆抗大豆胞囊线虫分子抗性机理研究，2013-01至2018-12，已结题，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 国家自然科学基金委员会，面上项目，31171569，小黑豆抗大豆胞囊线虫的分子代谢机制研究，2012-01至2015-12，已结题，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. 国家自然科学基金面上项目，31571985，中国异皮亚科线虫分子系统分类及生物地理学分析研究 2016.1-2019.12，参加</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">5. 农业部公益性行业科研专项，201503114，大豆孢囊线虫病控制技术研究与示范，2015/01-2019/12，219万元，结题，主持。</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">科研获奖</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 我国重要寄生虫虫种资源库的构建与应用 上海市科学技术进步一等奖 2018年第十二</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 设施蔬菜根结线虫病安全防控技术研究与应用 辽宁省科技进步二等奖 2018年第三</span></p>
+                    </div>
+                    `
+                },
+                'clj': {
+                    name: '陈立杰教授',
+                    content: `
+                    <div class="v_news_content">
+                        <p style="text-align: center;"><img src="images/T0 index/clj.jpg" style="max-width: 200px; max-height: 280px; width: auto; height: auto;"></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">陈立杰 教授</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"> 博士生导师</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">办公地点：线虫楼212室</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">联系方式：<span lang="EN-US">Email: <span style="color: rgb(5, 99, 193);">chenlj-0210@syau.edu.cn</span></span></span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"><span lang="EN-US">QQ: 1009536588 &nbsp; &nbsp;</span>电话：<span lang="EN-US">13889394026</span></span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">个人简介</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">长期从事植物病理学的教学工作和植物线虫学与植物病害生物防治学的科研工作。为本科生和研究生主讲普通植物病理学、种子病理学、植物病害生物防治、植物保护研究进展等多门课程。在教学方面精深耕耘，主讲的《普通植物病理学》课程是国家一流本科课程、也是辽宁省的优秀课、精品课和精品资源共享课，获辽宁省教学名师称号，入选教育部新世纪优秀人才，曾同时获得教育部霍英东青年教师奖和青年教师基金。在教学改革方面成绩突出，取得多项省级教学成果奖，并荣获校"十佳青年教职工""优秀共产党员""十佳教书育人标兵"和"督导员心目中的教学标兵"等荣誉称号。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">"民以食为天，食以安为先，安以质为本，质以诚为根"。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">作为植保人，主要从事植物病害的生物防治研究，利用有益微生物制剂防控植物线虫病害和土传病害，保障粮食果蔬的安全生产，为农业有害生物防控提供绿色植保技术。现任辽宁省"线虫病害及生物控制"重点实验室主任，沈阳农业大学北方线虫研究所副所长。辽宁省百人层次、省级优秀人才和青年骨干教师。先后荣获沈阳市优秀研究生导师、优秀科技工作者、巾帼十佳科研尖兵、巾帼建功标兵和三八红旗手等荣誉称号。副主编和参编《普通植物病理学》《植物线虫学》《植物病害生物防治学》等教材著作20余部。主持国家自然科学基金等省部级课题项目20余项，发表学术论文200余篇。获得省政府科技进步奖二等奖5项，农业部中华神农科技进步奖一等奖1项，获得国家发明专利授权26件，并参与审定大豆抗线虫品种3份。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">学术兼职：中国植物病理学会教学委员会委员、中国植物病理学会生物防治专业委员会委员、中国大豆产业协会食品专用大豆分会理事、中国植物病理学会线虫专业委员会委员、辽宁省植物保护学会副理事长，《植物病理学报》编委，并志愿为多个国内外学术期刊审稿。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">秉承立德树人教学理念，精心耕耘教坛26载，以教书育人为初衷，严格而不失慈爱，为学生成才而努力，为学院学校发展而奋斗，为国家繁荣而贡献力量。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">刘维志导师的劝学寄语："古今中外，凡成大器者，无不德高志远，励精图治，沧海横流，拼搏进取。" 座右铭：老老实实做人，认认真真做事。</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">受教育经历</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 1998/09-2001/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学植物保护学院，植物病理学，博士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 1994/09-1997/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，黑龙江八一农垦大学，植物病理学，硕士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 1990/09-1994/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，黑龙江八一农垦大学，农学系植物保护专业，学士</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">研究工作经历</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 1997.08</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至<span lang="EN-US">2003.06</span>，沈阳农业大学，植物保护学院，讲师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2003.07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至<span lang="EN-US">2008.06</span>，沈阳农业大学，植物保护学院，副教授，硕导</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2008.07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至<span lang="EN-US">2018.05</span>，沈阳农业大学，植物保护学院，教授，博导，教研室副主任、主任</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2018.05</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至<span lang="EN-US">2022.06</span>，沈阳农业大学，植物保护学院，副院长</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2022.06</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至今 沈阳农业大学，植物保护学院，教授，博导</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2001.09</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至<span lang="EN-US">2003.10</span>，中科院沈阳应用生态研究所，生物学，博士后</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2008.11</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至<span lang="EN-US">2009.11</span>，美国北卡州立大学，植物病理学系，访问学者</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2015.09</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至<span lang="EN-US">2016.09</span>，美国康奈尔大学，植物病理学系，访问学者</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">发表论文和著作（其中#为并列第一作者，*为通讯作者）</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">1. Fan Yang, Ling Ding，Dan Zhao, Haiyan Fan, Xiaofeng Zhu, Yuanyuan Wang, Xiaoyu Liu, Yuxi Duan and Lijie Chen*. Identification and functional analysis of microRNAs in the biocontrol bacterium induced tomato immunity to Meloidogyne incognita. 2022. Phytopathology. https://apsjournals.apsnet.org/doi/10.1094/PHYTO-03-21-0101-R.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">2. Shuai Wang, Haiyan Fan*, Di Zhao, Xiaofeng Zhu,Yuanyuan Wang, Xiaoyu Liu, Dan Liu, Yuxi Duan, Lijie Chen*: Multifunctional efficacy of the nodule endophyte Pseudomonas fragi in stimulating tomato immune response against Meloidogyne incognita[J]. Biological Control. 164(2021)104773. DOI:10.1016/j.biocontrol.2021.104773.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">3. Jingsheng Chen, Yuanyuan Zhou, Yuanyuan Wang, Haiyan Fan, Xiaoyu Liu, Dong Wang, Di Zhao, Yuxi Duan, Xiaofeng Zhu*,Lijie Chen*. Characterization of virulence phenotypes of Heterodera glycines in Heilongjiang, Northeast China[J]. Plant Disease. 2021, 105(8): 2056-2060.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">4. Yuanyuan Zhou, Jingsheng Chen, Xiaofeng Zhu, Yuanyuan Wang, Xiaoyu Liu, Haiyan Fan, Yuxi Duan, Lijie Chen*. Efficacy of Bacillus megaterium strain Sneb207 against soybean cyst nematode (Heterodera glycines) in soybean. Pest Management Science. 2021,77(1):568-576. DOI: 10.1002/ps.6057.2020</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">5. Jinjie Zhao, Shuai Wang, Xiaofeng Zhu, Yuanyuan Wang, Xiaoyu Liu, Yuxi Duan, Haiyan Fan*, Lijie Chen*. Isolation and characterization of nodules endophytic bacteria Pseudomonas protegens Sneb1997 and Serratia plymuthica Sneb2001 for the biological control of root-knot nematode. Applied Soil Ecology, 164(2021)103924. DOI: 10.1016/j.apsoil.2021.103924.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">6. Haiyan Fan, Meiling Yao, Haiming Wang, Di Zhao, Xiaofeng Zhu, Yuanyuan Wang , Xiaoyu Liu, Yuxi Duan, Lijie Chen*. Isolation and effect of Trichoderma citrinoviride Snef1910 for the biological control of root-knot nematode, Meloidogyne incognita. BMC Microbiology,2020 Oct 2;20(1):299. doi: 10.1186/s12866-020-01984-4.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">7. Fan Yang, Dan Zhao, Haiyan Fan, Xiaofeng Zhu, Yuanyuan Wang, Xiaoyu Liu, Yuxi Duan, Yuanhu Xuan, Lijie Chen*. Functional analysis of long non-coding RNAs reveal their novel roles in biocontrol of bacteria-induced tomato resistance to Meloidogyne incognita. International Journal of Molecular Sciences, 2020, 21(3): 911.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">8. Dan Zhao, Yang You, Haiyan Fan, Xiaofeng Zhu, Yuanyuan Wang, Yuxi Duan, Yuanhu Xuan*, Lijie Chen*. The role of sugar transporter genes during early infection by root-knot nematodes. International Journal of Molecular Sciences, 2018, 19, 302.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">9. Dan Zhao, Hui Zhao, Di Zhao, Xiaofeng Zhu, Yuanyuan Wang, Yuxi Duan, Yuanhu Xuan, Lijie Chen*. Isolation and identification of bacteria from rhizosphere soil and their effect on plant growth promotion and root-knot nematode disease. Biological Control. 2018,119,12-19.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">10. 陈立杰,杨帆,范海燕,赵迪,王媛媛,朱晓峰,刘晓宇,段玉玺. 非编码RNA在生防菌-植物线虫-寄主互作中的研究进展. 生物技术通报. 2021, 37(7):65-70.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">11. 李佳娣,赵劲捷,范海燕,朱晓峰,王媛媛,刘晓宇,段玉玺,陈立杰*.杀线虫解淀粉芽胞杆菌Sneb709与费氏中华根瘤菌Sneb183共培养发酵条件优化.中国生物防治学报.2021,37(4): 771-784.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">12. 赵劲捷,王帅,范海燕,赵迪,刘晓宇,朱晓峰,段玉玺,陈立杰*. 防治南方根结线虫的根瘤内生细菌的筛选及鉴定. 中国生物防治学报, 2020,36(5):811-820.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">13. 周园园，郭永霞*，段玉玺，李海燕，陈立杰*. 巨大芽孢杆菌Sneb207诱导大豆抗胞囊线虫病的防效及光合响应；大豆科学, 2020, 39(4):605-611</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">14. 于冬梅,朱峰,邢志富,范海燕,朱晓峰,段玉玺,王媛媛,刘晓宇,陈立杰*. 碳代谢基因gabT 调控生防菌Snea253 的GABA 代谢途径影响杀线虫活性. 微生物学通报，2019，46(12):3257-3266.</P>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">15. 尤杨,赵丹,朱晓峰,王媛媛,范海燕,段玉玺,陈立杰*. 活性氧与木质素对细菌Sneb825诱导番茄抵抗南方根结线虫侵染的响应.植物病理学报,2018,48(4):547-555.</P>
+                        <p style="line-height: 150%;">&nbsp;</p>
+
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">主持科研课题</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 国家科技基础资源调查专项，2018FY100300，中国东部农区土壤动物多样性调查，2019-2023</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 国家重点研发计划项目，2017YFD0201104，微生物代谢产物杀线虫制剂的研发与示范，2017-2020</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 国家自然科学基金面上项目，31471748，Des和GlnR调控链霉菌Snea253杀线虫活性氨基寡糖代谢研究，2015-2018</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. 国家自然科学基金面上项目，31171823，新型真菌Gloeotinia菌株Snef5的杀线活性及相关基因分析，2012-2016</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">5. 辽宁省教育厅重点研发项目，LSNZD202003，生物炭为基质的生防木霉菌产业化关键技术研究，2020-2023</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">科研获奖</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 北方设施蔬菜重要土传病害绿色防控关键技术创制与应用，2020-2021年度神农中华农业科技奖科学研究类成果一等奖，2021，第四</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 线虫生防菌产业化关键技术研究与应用，辽宁省科学技术进步奖二等奖，2018，第一</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 设施蔬菜根结线虫病安全防控技术研究与应用，辽宁省科技进步二等奖，2015，第二</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. 大豆抗胞囊线虫3号生理小种种质资源发掘创新及利用研究，辽宁省科技进步二等奖，2007，第二</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">5. 植物寄生线虫生防菌的筛选及线虫生防颗粒剂的创制研究，辽宁省科技进步二等奖，2002，第三</span></p>
+                    </div>
+                    `
+                },
+                'zxf': {
+                    name: '朱晓峰教授',
+                    content: `
+                    <div class="v_news_content">
+                        <p style="text-align: center;"><img src="images/T0 index/zxf.jpg" style="max-width: 200px; max-height: 280px; width: auto; height: auto;"></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">朱晓峰 教授</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"> 博士生导师</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">办公地点：线虫楼<span lang="EN-US">218</span>室</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">联系方式：<span lang="EN-US">Email: <span style="color: rgb(5, 99, 193);">syxf2000@syau.edu.cn</span></span></span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"><span lang="EN-US">QQ: 20564002 &nbsp; &nbsp;</span>微信号：<span lang="EN-US">syxf2000</span></span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">个人简介</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">植物病理系教研室主任，中国植物病理学会线虫专业委员会委员，主要为本科生讲授植物病原线虫概论、农业植物病理学等课程。主要从事植物线虫分类学、检测鉴定和植物线虫致病机制方面研究。</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">教育经历</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2006/09-2009/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，博士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2003/09-2006/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，硕士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 1999/09-2003/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，学士</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">研究工作经历</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2009</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">2010</span>年，沈阳农业大学，植物保护学院，助教</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2010</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至今，沈阳农业大学，植物保护学院，讲师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2012</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">2013</span>年，加州大学河滨分校（<span lang="EN-US">University of California, Riverside</span>），线虫学系（<span lang="EN-US">Department of Nematology</span>），做线虫分类和系统进化方面相关研究。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2016</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至<span lang="EN-US">2022</span>年，沈阳农业大学，植物保护学院，副教授</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2022</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">年至今，沈阳农业大学，植物保护学院，教授</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">课题组硕士/博士研究生招生方向</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">在这里，你可以：</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">化身"线虫克星"——用分子生物学、基因组学等"高科技武器"，揭开线虫致病机制的"阴谋"，研发让它们"失业"的绿色防控技术。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">成为"分类大师"——在全球线虫多样性地图上标记中国坐标，用系统进化分析破解线虫家族的"族谱之谜"。（毕竟，连线虫都有"家谱"，你的科研怎能不酷？）</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">我们主张快乐科研——课题组氛围活泼，日常穿插"线虫冷笑话"和"显微镜下的惊喜"（比如发现新物种时，记得准备好尖叫）。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">期待这样的你：</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">植物保护、生物技术、园艺等相关背景，对线虫研究有热情（不怕虫，怕虫的来了也能治好！）。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">具备分子生物学或生物信息学基础者优先（会"编程魔法"或"基因编辑术"更佳）。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">脑洞大、动手强、抗压佳，能享受"与线虫斗智斗勇"的乐趣。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">科研不是"苦行僧"，而是充满惊喜的探险。在这里，你既能深耕学术，也能笑着吐槽"线虫的100种奇葩行为"。</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">发表论文和著作(其中#为并列第一作者，*为通讯作者)</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">1. Yang, S., Huang, C., Li, D., Yamamoto, N., Zhu, X*. and Xuan, Y*., 2024. Sugar competition is important for sheath blight resistance in rice towards climate adaptation. Climate Smart Agriculture, 1(2), p.100018.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">2. Zhuo Li#;Huan Chen#;De Peng Yuan#;Xu Jiang;Zhi Min Li;Si Ting Wang;Tian Ge Zhou;Hong Yao Zhu;Qiang Bian;Xiao Feng Zhu*;Yuan Hu Xuan*. 2024,IDD10-NAC079 transcription factor complex regulates sheath blight resistance by inhibiting ethylene signaling in rice[J].Journal of Advanced Research, https://doi.org/10.1016/j.jare.2024.05.032</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">3. Wu, B., Jia, X., Zhu, W., Gao, Y., Tan, K., Duan, Y., Chen, L., Fan, H., Wang, Y., Liu, X.， Xuan, Y.and Zhu X*. 2024. Light signaling regulates root-knot nematode infection and development via HY5-SWEET signaling. BMC Plant Biology, 24(1), p.664.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">4. Yang, X., Liu, T., Yang, R., Fan, H., Liu, X., Xuan, Y., Wang, Y., Chen, L., Duan, Y. and Zhu, X*., 2024. Overexpression of GmPAL genes enhance soybean resistance against Heterodera glycines. Molecular Plant-Microbe Interactions,37(4):416-423.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">5. Nawei Qi#, Jichen Yan#, Piao Lei, Wenshu Kang, Xiaoyu Liu, Yuanhu Xuan, Haiyan Fan, Yuanyuan Wang, Ning Yang, Lijie Chen, Yuxi Duan, and Xiaofeng Zhu*2023，Transcriptome Analysis of GmPUB20A Overexpressing and RNA-Interferencing Transgenic Hairy Roots Reveals Underlying Negative Role in Soybean Resistance to Cyst Nematode, Journal of Agricultural and Food Chemistry,71 (46) , pp.18059-18073</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">6. Yuan Zhou#, Dan Zhao#, Yuxi Duan, Lijie Chen, Haiyan Fan,Yuanyuan Wang, Xiaoyu Liu, Li-Qing Chen, Yuanhu Xuan Xiaofeng Zhu* 2023. AtSWEET1 negatively regulates plant susceptibility to root-knot nematode disease. Frontiers in Plant Science, 2023, 14: 1010348.</p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">7. Chen, Jingsheng, Yuanyuan Zhou, Yuanyuan Wang, Haiyan Fan, Xiaoyu Liu, Di Zhao, Dong Wang, Yuxi Duan, Xiaofeng Zhu*, and Lijie Chen*.2021,Characterization of virulence phenotypes of Heterodera glycines in Heilongjiang, Northeast China,Plant Disease,105(8):2056-2060 DOI: 10.1094/PDIS-04-20-0820-SR5</p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;"> 8. Zhang, Liang#, Yang Liu#, Xiao Feng Zhu#, Jin Hee Jung, Qian Sun, Tian Ya Li, Li Jie Chen, Yu Xi Duan, and Yuan Hu Xuan*., 2019. SYP22 and VAMP727 regulate BRI1 plasma membrane targeting to control plant growth in Arabidopsis. New Phytologist.223(3):1059-1065.</p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">9. Xiao, Dongxue, Yaxing Feng, Yuan Zhou, Yuanhu Xuan, lijie Chen, Yuanyuan Wang, Xiaoyu Liu, Yuxi Duan, and Xiaofeng Zhu*, 2019, First report of Heterodera elachista on Zea mays and Echinochloa crusgalli var. mitis in Liaoning Province, China. Plant Disease. 103(6), 1433.</p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">10. Xiao Feng Zhu#, De Peng Yuan#,Chong Zhang,Tian Ya Li,Yuan Hu Xuan*. 2018,RAVL1, an upstream component of brassinosteroid signaling and biosynthesis, regulates ethylene signaling via activation of EIL1 in rice. Plant biotechnology journal. 16(8):1399</p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">主持课题</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 国家自然科学基金面上项目，32272499，大豆糖转运蛋白GmSWEET11/15调控孢囊线虫发育机理研究2023-2026</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 国家自然科学基金面上项目，31571985， 中国异皮亚科线虫分子系统分类及生物地理学分析研究 2016-2019</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 国家寄生虫种质资源共享服务平台，国家寄生虫资源库，2020-2025</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. 国家自然科学基金重点项目下课题 小黑豆抗大豆胞囊线虫分子机理研究31330063，2014-2018</span></p>
+                    </div>
+                    `
+                },
+                'fhy': {
+                    name: '范海燕副教授',
+                    content: `
+                    <div class="v_news_content">
+                        <p style="text-align: center;"><img src="images/T0 index/fhy.jpg" style="max-width: 200px; max-height: 280px; width: auto; height: auto;"></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">范海燕 副教授</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"> 硕士生导师</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">办公地点：线虫楼<span lang="EN-US">210室</span>室</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">联系方式：<span lang="EN-US">Email: <span style="color: rgb(5, 99, 193);">fanhaiyan2017@syau.edu.cn</span></span></span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"><span lang="EN-US">QQ: 846576197 &nbsp; &nbsp;</span>电话：<span lang="EN-US">15940596162</span></span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">个人简介</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">为本科生讲授植物病害生物防治、普通植物病理学实验、种子病理学实验等课程。主要从事植物线虫病害综合治理、植物病害生物防治与微生态学等方面研究。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">参编《农业植物病理学实验指导》和《北方果树病虫害防治手册》。主持国家自然科学基金青年基金1项、辽宁省科技厅博士启动科研基金1项、沈阳农业大学引进人才科研基金1项；参加国家自然基金、现代农业产业技术体系专项、农业部公益性行业科研项目、辽宁省省重点研发项目、辽宁省重点实验室项目等多个项目，发表学术论文22篇。参与获国家发明授权专利3项。参与获得辽宁省科学技术进步二等奖1项、第二届全国大学生植物保护专业能力大赛团体一等奖1项。主持校级本科教育教学改革项目1项、省级大学生创新创业项目1项。</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">受教育经历</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2011/09-2017/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，中国农业大学，植物保护学院，博士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2007/09-2011/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，学士</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">研究工作经历</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2017年至2021年</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，讲师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2021年至今</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至今，沈阳农业大学，植物保护学院，副教授，硕士生导师</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">发表论文和著作（其中#为并列第一作者，*为通讯作者）</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">1. Fan Yang, Dan Zhao, Haiyan Fan, Xiaofeng Zhu, Yuanyuan Wang, Xiaoyu Liu, Yuxi Duan, Yuanhu Xuan, Lijie Chen*. Functional analysis of long non-coding RNAs reveal their novel roles in biocontrol of bacteria-induced tomato resistance to Meloidogyne incognita. International Journal of Molecular Sciences, 2020, 21(3): 911.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">2. Yuan Zhou#, Di Zhao#, Li Shuang, Dongxue Xiao, Yuanhu Xuan, Yuxi Duan, Lijie Chen, Yuanyuan Wang, Xiaoyu Liu, Haiyan Fan, Xiaofeng Zhu*. Transcriptome analysis of rice roots in response to root-knot nematode infection. International Journal of Molecular Sciences, 2020, 21(3): 848.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">3. Xi Chen#, Shuang Li#, Xuebing Zhao, Xiaofeng Zhu, Yuanyuan Wang, Yuanhu Xuan, Xiaoyu Liu, Haiyan Fan, Lijie Chen, Yuxi Duan*. Modulation of (homo) glutathione metabolism and H2O2 accumulation during soybean cyst nematode infections in susceptible and resistant soybean cultivars. International Journal of Molecular Sciences, 2020, 21(2): 388.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">4. Piao Lei, Bing Han, Yuanyuan Wang, Xiaofeng Zhu, Yuanhu Xuan, Xiaoyu Liu, Haiyan Fan, Lijie Chen, Yuxi Duan*. Identification of microRNAs that respond to soybean cyst nematode infection in early stages in resistant and susceptible soybean cultivars. International Journal of Molecular Sciences, 2019,20(22), 5634.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">5. Xiaojing Wu, Hongyan Yu, Rouwei Yang, Yuanyuan Zhou, Xiaofeng Zhu, Yuanyuan Wang, Xiaoyu Liu, Haiyan Fan, Lijie Chen*, Yuxi Duan*. Evaluation of suitable reference genes for gene expression analysis in the northern root-knot nematode, Meloidogyne hapla. PloS One,2019, 14(6), e0218610.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">6. Jing Zhao, Dan Liu, Yuanyuan Wang, Xiaofeng Zhu, Yuanhu Xuan, Xiaoyu Liu, Haiyan Fan, Lijie Chen, Yuxi Duan*. Biocontrol potential of Microbacterium maritypicum Sneb159 against Heterodera glycines. Pest Management Science. 2019</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">7. Haiyan Fan, Yang You, Dan Zhao, Hui Zhao, Xiaofeng Zhu, Yuanyuan Wang, Yuxi Duan, Lijie Chen*. The molecular mechanisms of resistance in tomato induced by Pseudomonas fluorescens Sneb825 against root-knot nematode. Phytopathology. 2018, 108(10) (Meeting Abstract)</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">8. Dan Zhao, Yang You, Haiyan Fan, Xiaofeng Zhu, Yuanyuan Wang, Yuxi Duan, Yuanhu Xuan*, Lijie Chen*. The role of sugar transporter genes during early infection by root-knot nematodes. International Journal of Molecular Sciences, 2018, 19, 302.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">9. Haiyan Fan, Zhanwei Zhang, Yan Li, Xun Zhang, Yongming Duan, Qi Wang*. Biocontrol of bacterial fruit blotch by Bacillus subtilis 9407 via surfactin-mediated antibacterial activity and colonization. Frontiers in Microbiology, 2017, 8, 1973</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">10. Haiyan Fan, Jinjiang Ru, Yuanyuan Zhang, Qi Wang, Yan Li*. Fengycin produced by Bacillus subtilis 9407 plays a major role in the biocontrol of apple ring rot disease. Microbiological Research, 2017, 19, 89-97</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">主持科研课题</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 国家自然基金青年基金项目，31901927，MecA调控枯草芽胞杆菌9407生物膜形成的分子机制研究，2020.01-2022.12，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 辽宁省博士科研启动基金计划项目，2019-BS-210，PNPase与根结线虫生防菌解淀粉芽胞杆菌Sneb709定殖的相关性研究，2019.10-2021.09，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 沈阳农业大学引进人才科研启动经费，MecA与根结线虫生防菌解淀粉芽胞杆菌Sneb709定殖的相关性研究，2018-2021，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. 辽宁省省重点研发项目，2019JH2/10200012，水稻及设施果蔬主要病虫害轻简化防控技术研究与集成应用，2019-2022，参加</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">5. 国家重点研发计划项目，2017YFD0201100，新型高效生物杀菌剂研发，子课题微生物代谢产物杀线虫制剂的研发与示范（2017YFD0201104），2017.7-2020.12，参加</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">6. 农业部国家现代农业产业技术体系，CARS-04-PS13，大豆线虫病防控项目，2017-2020，参加</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">科研获奖</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">线虫生防菌产业化关键技术研究与应用 辽宁省科学技术进步奖二等奖 2018 第九</p>
+                    </div>
+                    `
+                },
+                'wyy': {
+                    name: '王媛媛讲师',
+                    content: `
+                    <div class="v_news_content">
+                        <p style="text-align: center;"><img src="images/T0 index/wyy.png" style="max-width: 200px; max-height: 280px; width: auto; height: auto;"></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">王媛媛 讲师</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"> 硕士生导师</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">办公地点：沈阳农业大学生物科学技术学院</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">联系方式：<span lang="EN-US">Email: <span style="color: rgb(5, 99, 193);">wyuanyuan1225@syau.edu.cn</span>, <span style="color: rgb(5, 99, 193);">wyuanyuan1225@163.com</span></span></span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"><span lang="EN-US">电话：<span lang="EN-US">13898182096</span></span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">研究领域</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">利用根际细菌开展植物病害生物防治，大豆胞囊线虫病和蔬菜根结线虫病的发生和防控，大豆根瘤菌作为生防因子的综合利用。生物因子诱导调控大豆代谢抗大豆胞囊线虫机制研究。</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">学习和工作经历</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2002/09-2007/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学植保学院，博士研究生</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2007/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至今，沈阳农业大学生物科学技术学院，讲师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2017/09-2018/09</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，康奈尔大学农学院，访问学者</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">奖励与荣誉</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">1. 2019年辽宁省科技进步二等奖</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">2. 2017年黑龙江省科技进步二等奖</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">3. 2017年黑龙江省农业委员会一等奖</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">4. 2015年辽宁省科技进步二等奖</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">5. 2015年第九届沈阳农业大学青年教师讲课大赛二等奖</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">主要科研项目</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 大豆良种攻关：东北大豆胞囊线虫病抗性鉴定，农业农村部良种攻关项目，经费10万元，2019.6-2019.12，项目主持人</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 微波介电处理松材线虫感染原木，大连港森立达木材交易有限公司横向项目，经费10万，2016.1-2016.12，项目主持人</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 小黑豆抗大豆胞囊线虫分子机理研究，国家自然科学基金重点项目，31330063， 总290万，项目下课题，经费70万，2014.01-2018.12，项目主持人</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. Des和Gln调控链霉菌Snea253杀线虫活性氨基寡糖代谢研究，国家自然科学基金面上项目，31471748，2015.01-2018.12，经费85万，第二参加</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">5. 大豆线虫病防控项目，农业部国家现代农业产业技术体系2007-2020，第三参加</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">部分专著和学术论文（*通讯作者）</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">1. 《植物病虫害防治》中国农业出版社，段玉玺主编，2017，参编</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">2. 《农药商品信息手册》 化学工业出版社，康卓主编，2017，参编</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">3. 《生命科学综合实验指导》东北大学出版社，2016，副主编</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">4. 《英汉韩日农业生命科学词汇》.中国农业出版社，2014，参编</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">5. 《植物线虫学》科学出版社，普通高等教育"十二五"规划教材2011，参编</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">6. WANG, Y. Y.，SIKANDAR, A.ZHAO, Y. S.，ZHAO, J.，LIU, D.，ZHU, X. F.，LIU, X. Y.，FAN, H. Y.，CHEN, L. J.，DUAN, Y. X.Effect of Cultur Filterate of Sinorhizobium Fredii Sneb183 on the Activity and Behavior of Soybean Cyst Nematode (Heterodera glyine Ichinoh, 1952) . Applied Ecology And Environmental Research.2020,18（1）: 1121-1140</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">7. Yongzhen Ma, Rui Jin,Ruohan Yuan, Yuxi Duan, Lijie Chen,Xiaofeng Zhu, Xiaoyu Liu, Haiyan Fan,Yuanyuan Wang*. Effects of Genistein and Daidzein on Physiological Index of Soybean Cyst Nematodes.2019, Proceedings of the first belt and road nematode conference，China，Xian，2019-10-28至2019-10-31</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">8. Wang Y, Guo C, Zhu X, Duan Y, Chen L. Effect of Exogenous Soybean Isoflavones on Heterodera glycine.Phytopathology.2018,108(8):133-133</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">9. Wang Y,Qiu J, Zhu X, Chen L, Duan Y. Expression Analysisi of Soybean PAL induced by Biocontrol Sneb183. Phytopathology.2018,108(8):133-133</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">10. Zhou, Yuanyuan, Yuanyuan Wang, Xiaofeng Zhu, Rui Liu, Peng Xiang, Jingsheng Chen, Xiaoyu Liu, Yuxi Duan*, and Lijie Chen*, Management of the soybean cyst nematode Heterodera glycines with combinations of different rhizobacterial strains on soybean. PLoS one 2017.12(8): e0182654</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">授权专利</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 段玉玺，赵晶，刘丹，陈立杰，朱晓峰，王媛媛，刘晓宇，范海燕.一株诱导大豆抗大豆胞囊线虫病的微杆菌及其应用. 专利号：ZL201810534442.2</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 段玉玺，陈立杰，徐爽，王媛媛，朱晓峰，李天亚，玄元虎，范海燕.一种用于防治小麦叶锈病菌的多年类芽孢杆菌及其应用. 专利号：ZL201810114588.1</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 段玉玺，回虹燕，陈立杰，王媛媛，朱晓峰，刘晓宇. 一株诱导花生抗根结线虫病的寡养单胞菌属细菌.专利号：201610052769.7</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. 王媛媛 段玉玺 陈立杰朱晓峰 闫继辰 具有诱导抗性活性的细菌及其培养方法和应用. 专利号：ZL 201510607316.1</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">5. 王媛媛 周园园 朱晓峰陈立杰段玉玺 刘晓宇 用于控制大豆根部病害的生物种衣剂及其制备方法和应用. 专利号：ZL 201511009463.5</span></p>
+                    </div>
+                    `
+                },
+                'lxy': {
+                    name: '刘晓宇教授',
+                    content: `
+                    <div class="v_news_content">
+                        <p style="text-align: center;"><img src="images/T0 index/lxy.jpg" style="max-width: 200px; max-height: 280px; width: auto; height: auto;"></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">刘晓宇 教授</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;"> 硕士生导师</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">办公地点：沈阳农业大学理学院</span></p>
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">联系方式：<span lang="EN-US">Email: <span style="color: rgb(5, 99, 193);">liuxy@syau.edu.cn</span></span></span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">个人简介</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">刘晓宇，女，1978年5月生，汉族，山东招远人，中共党员，博士，教授。现任理学院化学支部组织委员。辽宁省生命科学学会园艺植物专业委员会委员。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">主讲有机化学(Ⅱ)、有机化学(Ⅲ)、有机化学实验和高级化学课程，其中《有机化学(Ⅲ)》为校级精品课程，省级线上线下混合一流课程；《有机化学(Ⅱ)》校级精品课，校级线下一流课、校级课程思政示范课。</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">研究方向为有机合成、生物化学与分子生物学和线虫病害的防治。</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">受教育经历</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 1996/09-2000/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，东北师范大学，化学教育专业，学士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2002/09-2005/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，生物化学与分子生物学，硕士</span></p>
+                        <p style="line-height: 150%;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2009/09-2013/12</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，东北师范大学，生物化学与分子生物学，博士</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">研究工作经历</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2000/07-2005/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，理学院，助教</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2005/07-2011/07</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，理学院，讲师</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2011/07-2021/11</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，理学院，副教授</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2014/12-2017/12</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">，沈阳农业大学，植物保护学院，博士后</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span lang="EN-US" style="line-height: 150%; font-family: 宋体; font-size: 16px;">· 2021/11</span><span style="line-height: 150%; font-family: 宋体; font-size: 16px;">至今，沈阳农业大学，理学院，教授</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">主要学术成果</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">1. Isolation and identification of induced systemic resistance determinants from Bacillus simplex Sneb545 against Heterodera glycines</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">2. Xiaoyu Liu, Lijie Chen, Di Zhao, Xiaohui Wang, Shuai Sun, Xiaofeng Zhu, Haiyan Fan, Yuanyuan Wang, Yuxi Duan*. 2018. Isolation and identification of a novel endophytic strain Bacillus velezensis SYAU-3 with nematicidal activity from potato rhizosphere soil. Journal of plant protection.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">3. Wang, Yuanyuan, Xiaoyu Liu*, Xiaofeng Zhu, Yang Yang, and Yuxi Duan*. 2018. Meloidogyne incognita proteins Minc00801 and Minc01690 as targets of soybean Rsol-1 mediated resistance. Scientific reports 8, no. 1: 8651. </span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">4. Li Shuang, Zhao, Di, Zhou, Yuanyuan, Wang, Yuanyuan, Liu, Xiaoyu*, Fan, Haiyan, Chen, Lijie, and Duan, Yuxi*. 2020. The impact of soybean cyst nematode and fungal pathogens in soybean root on nutrient element absorption in the rhizosphere. Can. J. Plant Sci. 100: 435–442.</span></p>
+                        <p style="line-height: 150%; text-indent: 2em; font-size: 14px;"><span style="line-height: 150%; font-family: 宋体;">5. Yuanyuan Wang, Yang You, Lijie Chen, Xiaofeng Zhu, Wei Gu, Xiaoyu Liu, and Yuxi Duan*. 2017. cDNA-AFLP analysis reveals differential gene expression in compatible interaction of wheat challenged with Rhizoctonia cerealis. Scientific reports, 7, 52. </span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">主持科研课题</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 国家重点研发计划子课题，东北寒区日光温室主要果菜线虫综合防控及农药减施技术研究，2019-2021，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 辽宁省科技厅面上项目，羧甲基壳聚糖对蔬菜根结线虫的杀虫活性及其影响因素研究，2020-2023，主持</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 辽宁省教育厅项目，突出农业院校特色的有机化学精品课建设及其教材编写研究，2018-2020，主持</span></p>
+                        <p style="line-height: 150%;">&nbsp;</p>
+                        
+                        <p style="line-height: 150%;"><span style="line-height: 150%; font-family: 黑体; font-size: 16px;">获奖与专利</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">1. 辽宁省政府科技进步二等奖，线虫生防菌产业化关键技术研究与应用，2018</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">2. 沈阳市农村科技推广奖，食用菌绿色保鲜技术与生物保鲜剂关键技术研究</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">3. 发明专利：4,7-二甲氧基-N-乙酰神经氨酸-荧光素及其中间体的新合成方法（及其他8项专利）</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">4. 辽宁省教育厅教学成果一等奖，农科课程体系改革与"1233"全过程育人培养模式构建研究与实践</span></p>
+                        <p style="line-height: 150%; text-indent: 2em;"><span style="line-height: 150%; font-family: 宋体; font-size: 14px;">5. 辽宁省高校教师教学创新大赛二等奖，2022</span></p>
+                    </div>
+                    `
+                }
+            };
+            
+            // 打开教师详情
+            moreLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const teacherId = this.getAttribute('data-teacher');
+                    const teacher = teacherDetails[teacherId];
+                    
+                    if (teacher) {
+                        document.getElementById('WspDetailTitle').textContent = teacher.name;
+                        document.getElementById('teacherContent').innerHTML = teacher.content;
+                        
+                        modal.style.display = 'block';
+                        document.body.style.overflow = 'hidden'; // 防止背景滚动
+                    }
+                });
+            });
+            
+            // 关闭详情页
+            closeBtn.addEventListener('click', function() {
+                closeTeacherDetail();
+            });
+            
+            // 点击模态框外部关闭
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeTeacherDetail();
+                }
+            });
+            
+            // ESC键关闭
+            window.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.style.display === 'block') {
+                    closeTeacherDetail();
+                }
+            });
+
+            // 页脚官方微信弹窗功能
+            const wechatLinkFooter = document.getElementById('official-wechat-link');
+            const wechatModal = document.getElementById('wechat-modal');
+            const wechatModalClose = document.getElementById('wechat-modal-close');
+            if (wechatLinkFooter && wechatModal && wechatModalClose) {
+                wechatLinkFooter.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    wechatModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+                wechatModalClose.addEventListener('click', function() {
+                    wechatModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                });
+                wechatModal.addEventListener('click', function(e) {
+                    if (e.target === wechatModal) {
+                        wechatModal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+                window.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && wechatModal.style.display === 'flex') {
+                        wechatModal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+
+            function fetchAndRenderNews() {
+                fetch('http://localhost:8080/api/news') // 端口和路径按实际调整
+                    .then(res => res.json())
+                    .then(newsList => {
+                        const container = document.getElementById('news-list-container');
+                        if (!container) return;
+                        container.innerHTML = '';
+                        newsList.forEach(news => {
+                            // 格式化日期
+                            const dateObj = new Date(news.date);
+                            const day = dateObj.getDate();
+                            const monthYear = `${dateObj.getMonth() + 1}月 ${dateObj.getFullYear()}`;
+                            // 渲染
+                            container.innerHTML += `
+                            <li class="news-item">
+                                <div class="news-date">
+                                    <span class="day">${day}</span>
+                                    <span class="month-year">${monthYear}</span>
+                                </div>
+                                <div class="news-content">
+                                    <h3><a href="#">${news.title}</a></h3>
+                                    <p class="news-summary">${news.summary}</p>
+                                </div>
+                            </li>
+                            `;
+                        });
+                    });
+            }
+
+            // 页面加载时拉取一次
+            fetchAndRenderNews();
+            // 每5分钟自动拉取一次
+            setInterval(fetchAndRenderNews, 5 * 60 * 1000);
+        });
+        
+        // 关闭教师详情函数
+        function closeTeacherDetail() {
+            const modal = document.getElementById('teacherDetailModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // 恢复背景滚动
+        }
+    </script>
+</body>
+</html> 

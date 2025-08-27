@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 基本元信息 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SINC-线虫学网站，提供线虫分类、鉴定和研究资源">
+    <meta name="keywords" content="线虫,分类学,生物学,SINC,ShanYang,线虫鉴定">
+    <meta name="theme-color" content="#6fcf7c">
+    <title>沈阳国际线虫标本保藏中心 - SINC</title>
+    
+    <!-- 样式表和字体资源 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 预加载Google字体以提高性能 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 语言切换动画样式 */
+        #language-selector {
+            padding: 8px 12px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 6px;
+            background-color: transparent;
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #language-selector:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #language-selector:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        
+        #language-selector option {
+            background-color: #fff;
+            color: var(--text-dark);
+            padding: 10px;
+        }
+        
+        /* 添加选项切换动画 */
+        @keyframes selectFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 文本内容淡入动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0.5;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* 为info-box添加过渡效果 */
+        .info-box p {
+            transition: all 0.3s ease;
+        }
+        
+        #language-selector option {
+            animation: selectFade 0.2s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部：使用占位符加载公共导航组件 -->
+    <div id="header-placeholder"></div>
+
+    <!-- 搜索区域 -->
+    <div class="search-container">
+        <div class="search-wrapper">
+            <!-- 添加表单元素以支持回车键搜索 -->
+            <form id="search-form" autocomplete="off">
+                <div class="input-container">
+                    <input type="text" id="search-input" placeholder="输入关键词进行检索..." class="search-input">
+                    <!-- 添加清空按钮 -->
+                    <button type="button" class="clear-search-btn" id="clear-search-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- 添加自动补全下拉列表 -->
+                <div class="search-suggestions" id="search-suggestions"></div>
+                
+                <button type="submit" class="search-button">
+                    <i class="fas fa-search"></i>
+                    <span>搜索</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 搜索结果容器 -->
+    <div class="search-results" id="search-results"></div>
+
+    <!-- 主要内容区域 -->
+    <div class="content-container" style="display: flex !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 10 !important;">
+        <!-- 信息展示框 -->
+        <div class="info-box" style="display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 11 !important;">
+            <p>线虫是一类假体腔动物无脊椎动物，其种类分布于全世界各个角落。无论是农田、草原、森林、河流、湖泊和海洋这样常见的环境中，还是在干旱的沙漠、南北极的冻土层这类极端环境中都能分离出线虫，线虫是存在于地球上数量最多的多细胞动物，估计地球上存在约4.4 × 10²⁰条。它的种类估计有50-250万种，目前被命名的约为26000种，被报道过的植物寄生线虫约有200余属5000余种，每年造成农业的经济损失约为1000亿美元左右。对植物寄生线虫的准确识别和鉴定对于农业生产和植物保护具有重要意义。</p>
+        </div>
+        
+        <!-- 图片轮播区域 -->
+        <div class="image-slider" style="display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 11 !important;">
+            <!-- 轮播图内容将由JavaScript动态生成 -->
+            <div class="slider-loading">
+                <div class="slider-spinner"></div>
+                <p>正在加载图片...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用占位符加载公共页脚组件 -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript文件 -->
+    <script src="js/resource-paths.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components-loader.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function updatePageLanguage(language) {
+                console.log('开始更新页面语言:', language);
+                
+                const translations = {
+                    cn: {
+                        title: '沈阳国际线虫标本保藏中心 - SINC',
+                        nav: {
+                            home: '首页',
+                            taxonomy: '分类/索引',
+                            identification: '智能鉴定',
+                            help: '帮助',
+                            login: '登录',
+                            backToInstitute: '返回研究所网站首页'
+                        },
+                        search: {
+                            placeholder: '输入关键词进行检索...',
+                            button: '搜索'
+                        },
+                        infoContent: '线虫是一类假体腔动物无脊椎动物，其种类分布于全世界各个角落。无论是农田、草原、森林、河流、湖泊和海洋这样常见的环境中，还是在干旱的沙漠、南北极的冻土层这类极端环境中都能分离出线虫，线虫是存在于地球上数量最多的多细胞动物，估计地球上存在约4.4 × 10²⁰条。它的种类估计有50-250万种，目前被命名的约为26000种，被报道过的植物寄生线虫约有200余属5000余种，每年造成农业的经济损失约为1000亿美元左右。对植物寄生线虫的准确识别和鉴定对于农业生产和植物保护具有重要意义。'
+                    },
+                    en: {
+                        title: 'ShanYang International Nematode Collection - SINC',
+                        nav: {
+                            home: 'Home',
+                            taxonomy: 'Taxonomy',
+                            identification: 'Identification',
+                            help: 'Help',
+                            login: 'Login',
+                            backToInstitute: 'Back to Institute Homepage'
+                        },
+                        search: {
+                            placeholder: 'Enter keywords to search...',
+                            button: 'Search'
+                        },
+                        infoContent: "Nematodes are a type of pseudocoelomate invertebrates, and their species are distributed in every corner of the world. Nematodes can be isolated not only from common environments such as farmlands, grasslands, forests, rivers, lakes and oceans, but also from extreme environments like arid deserts and the permafrost in the Arctic and Antarctic regions. Nematodes are the most abundant multicellular animals on Earth, with an estimated number of about 4.4 x 10²⁰ individuals. The number of their species is estimated to be between 500,000 and 2.5 million. Currently, approximately 26,000 species have been named, and there are about more than 200 genera and over 5,000 species of plant parasitic nematodes that have been reported. Plant parasitic nematodes cause economic losses in agriculture of about 100 billion US dollars each year. The accurate identification and determination of plant parasitic nematodes are of great significance for agricultural production and plant protection."
+                    }
+                };
+                
+                const texts = translations[language] || translations.cn;
+                
+                try {
+                    // 更新标题
+                    document.title = texts.title;
+                    console.log('标题已更新为:', texts.title);
+                } catch (error) {
+                    console.error('更新标题失败:', error);
+                }
+                
+                // 更新导航文本
+                try {
+                    // 导航按钮文本更新
+                    const navBackToInstitute = document.getElementById('nav-back-to-institute');
+                    const navHome = document.getElementById('nav-home');
+                    const navTaxonomy = document.getElementById('nav-taxonomy');
+                    const navIdentification = document.getElementById('nav-identification');
+                    const navHelp = document.getElementById('nav-help');
+                    const loginBtn = document.getElementById('login-btn');
+                    
+                    if (navBackToInstitute) navBackToInstitute.innerHTML = `<i class="fas fa-university"></i> ${texts.nav.backToInstitute}`;
+                    if (navHome) navHome.innerHTML = `<i class="fas fa-home"></i> ${texts.nav.home}`;
+                    if (navTaxonomy) navTaxonomy.innerHTML = `<i class="fas fa-list-ul"></i> ${texts.nav.taxonomy}`;
+                    if (navIdentification) navIdentification.innerHTML = `<i class="fas fa-microscope"></i> ${texts.nav.identification}`;
+                    if (navHelp) navHelp.innerHTML = `<i class="fas fa-question-circle"></i> ${texts.nav.help}`;
+                    if (loginBtn) loginBtn.textContent = texts.nav.login;
+                    
+                    console.log('导航文本已更新为:', language);
+                } catch (error) {
+                    console.error('更新导航文本失败:', error);
+                }
+                
+                // 更新搜索区域
+                try {
+                    const searchInput = document.querySelector('.search-input');
+                    const searchButtonText = document.querySelector('.search-button span');
+                    
+                    if (searchInput) {
+                        searchInput.placeholder = texts.search.placeholder;
+                        console.log('搜索框占位符已更新为:', texts.search.placeholder);
+                    } else {
+                        console.warn('找不到搜索输入框元素');
+                    }
+                    
+                    if (searchButtonText) {
+                        searchButtonText.textContent = texts.search.button;
+                        console.log('搜索按钮文本已更新为:', texts.search.button);
+                    } else {
+                        console.warn('找不到搜索按钮文本元素');
+                    }
+                } catch (error) {
+                    console.error('更新搜索区域失败:', error);
+                }
+                
+                // 更新信息展示框内容
+                try {
+                    const infoBoxParagraph = document.querySelector('.info-box p');
+                    
+                    if (infoBoxParagraph) {
+                        // 尝试直接设置文本内容
+                        infoBoxParagraph.textContent = texts.infoContent;
+                        console.log('信息展示框内容已更新。');
+                        
+                        // 添加动画效果，使文本变化更明显
+                        infoBoxParagraph.style.animation = 'none';
+                        setTimeout(() => {
+                            infoBoxParagraph.style.animation = 'fadeIn 0.5s ease-in-out';
+                        }, 10);
+                    } else {
+                        console.warn('找不到信息展示框段落元素，尝试获取整个info-box');
+                        
+                        // 尝试找到info-box然后添加内容
+                        const infoBox = document.querySelector('.info-box');
+                        if (infoBox) {
+                            infoBox.innerHTML = `<p>${texts.infoContent}</p>`;
+                            console.log('通过info-box更新了内容');
+                        } else {
+                            console.error('无法找到信息展示框元素');
+                        }
+                    }
+                } catch (error) {
+                    console.error('更新信息展示框内容失败:', error);
+                }
+                
+                console.log('语言切换完成:', language);
+            }
+            
+            // 将updatePageLanguage函数暴露给全局，以便components-loader.js可以调用
+            window.updatePageLanguage = updatePageLanguage;
+            
+            // 页面加载完成后立即设置正确的语言
+            try {
+                // 获取保存的语言设置
+                const savedLanguage = localStorage.getItem('preferredLanguage') || 'cn';
+                console.log('页面加载时检测到的语言设置:', savedLanguage);
+                
+                // 立即应用语言设置
+                updatePageLanguage(savedLanguage);
+                
+                // 更新语言选择器的值
+                const languageSelector = document.getElementById('language-selector');
+                if (languageSelector) {
+                    languageSelector.value = savedLanguage;
+                    console.log('已设置语言选择器为:', savedLanguage);
+                }
+            } catch (error) {
+                console.error('初始化页面语言设置时出错:', error);
+            }
+        });
+    </script>
+    <!-- 添加模拟登录脚本，用于测试 -->
+    <script src="js/login-simulation.js"></script>
+    <!-- 添加用户头像修复脚本 -->
+    <script src="js/avatar-fix.js"></script>
+</body>
+</html>

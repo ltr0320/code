@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>组件测试页面</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .test-header {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .test-header h1 {
+            color: #2e7d32;
+        }
+        
+        .test-content p {
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .status-indicator {
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .status-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        
+        .status-error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+        
+        .resource-check {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .resource-check h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #455a64;
+        }
+        
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+        
+        .resource-item .status {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .status-ok {
+            color: #4caf50;
+        }
+        
+        .status-error {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏占位符 -->
+    <div id="header-placeholder"></div>
+    
+    <!-- 主要内容 -->
+    <main>
+        <div class="test-container">
+            <div class="test-header">
+                <h1>组件加载测试</h1>
+            </div>
+            
+            <div class="test-content">
+                <p>这是一个测试页面，用于验证组件加载器是否正常工作。页面顶部应该显示导航栏，底部应该显示页脚。</p>
+                
+                <p>如果您能看到这些组件，说明我们的解决方案已经成功解决了CORS问题。</p>
+                
+                <div id="component-status" class="status-indicator">
+                    <p>组件加载状态检查中...</p>
+                </div>
+                
+                <div class="resource-check">
+                    <h3>资源检查</h3>
+                    <div id="resource-list">
+                        <p>资源检查中...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 页脚占位符 -->
+    <div id="footer-placeholder"></div>
+    
+    <!-- 脚本 -->
+    <script src="js/resource-paths.js"></script>
+    <script src="js/components-loader.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 组件加载状态检查
+            setTimeout(function() {
+                const headerLoaded = document.querySelector('#common-header') !== null;
+                const footerLoaded = document.querySelector('#common-footer') !== null;
+                
+                const statusElement = document.getElementById('component-status');
+                
+                if (headerLoaded && footerLoaded) {
+                    statusElement.className = 'status-indicator status-success';
+                    statusElement.innerHTML = '<p>✓ 组件加载成功！导航栏和页脚都已正确加载。</p>';
+                } else {
+                    statusElement.className = 'status-indicator status-error';
+                    statusElement.innerHTML = '<p>✗ 组件加载失败。</p>' +
+                        '<p>导航栏状态: ' + (headerLoaded ? '已加载' : '未加载') + '</p>' +
+                        '<p>页脚状态: ' + (footerLoaded ? '已加载' : '未加载') + '</p>';
+                }
+                
+                // 检查资源
+                checkResources();
+            }, 1000);
+            
+            // 检查资源加载状态
+            function checkResources() {
+                const resourceList = document.getElementById('resource-list');
+                const resources = [
+                    { name: "Logo图片", path: window.RESOURCE_PATHS.images.logo, type: "image" },
+                    { name: "样式表", path: "css/style.css", type: "css" },
+                    { name: "组件加载脚本", path: "js/components-loader.js", type: "script" },
+                    { name: "资源路径脚本", path: "js/resource-paths.js", type: "script" }
+                ];
+                
+                let html = '';
+                
+                // 清空资源列表
+                resourceList.innerHTML = '';
+                
+                resources.forEach(resource => {
+                    const item = document.createElement('div');
+                    item.className = 'resource-item';
+                    
+                    if (resource.type === 'image') {
+                        const img = new Image();
+                        img.onload = function() {
+                            item.innerHTML = '<span class="status status-ok"><i class="fas fa-check-circle"></i></span> ' +
+                                '<span>' + resource.name + ' (' + resource.path + '): 加载成功</span>';
+                        };
+                        img.onerror = function() {
+                            item.innerHTML = '<span class="status status-error"><i class="fas fa-times-circle"></i></span> ' +
+                                '<span>' + resource.name + ' (' + resource.path + '): 加载失败</span>';
+                        };
+                        img.src = resource.path;
+                    } else {
+                        // 对于非图片资源，简单检查元素是否存在
+                        if (resource.type === 'css' && document.querySelector('link[href="' + resource.path + '"]')) {
+                            item.innerHTML = '<span class="status status-ok"><i class="fas fa-check-circle"></i></span> ' +
+                                '<span>' + resource.name + ': 已引入</span>';
+                        } else if (resource.type === 'script' && Array.from(document.scripts).some(s => s.src.includes(resource.path))) {
+                            item.innerHTML = '<span class="status status-ok"><i class="fas fa-check-circle"></i></span> ' +
+                                '<span>' + resource.name + ': 已引入</span>';
+                        } else {
+                            item.innerHTML = '<span class="status status-error"><i class="fas fa-times-circle"></i></span> ' +
+                                '<span>' + resource.name + ': 未找到</span>';
+                        }
+                    }
+                    
+                    resourceList.appendChild(item);
+                });
+            }
+            
+            // 提供语言切换功能
+            function updatePageLanguage(language) {
+                const translations = {
+                    cn: {
+                        title: "组件加载测试",
+                        description1: "这是一个测试页面，用于验证组件加载器是否正常工作。页面顶部应该显示导航栏，底部应该显示页脚。",
+                        description2: "如果您能看到这些组件，说明我们的解决方案已经成功解决了CORS问题。",
+                        loading: "组件加载状态检查中...",
+                        success: "✓ 组件加载成功！导航栏和页脚都已正确加载。",
+                        failure: "✗ 组件加载失败。",
+                        headerStatus: "导航栏状态: ",
+                        footerStatus: "页脚状态: ",
+                        loaded: "已加载",
+                        notLoaded: "未加载",
+                        resourceCheck: "资源检查",
+                        checkingResources: "资源检查中..."
+                    },
+                    en: {
+                        title: "Component Loading Test",
+                        description1: "This is a test page to verify if the component loader is working properly. The navigation bar should appear at the top of the page, and the footer at the bottom.",
+                        description2: "If you can see these components, our solution has successfully resolved the CORS issue.",
+                        loading: "Checking component loading status...",
+                        success: "✓ Components loaded successfully! Both navigation bar and footer have been loaded correctly.",
+                        failure: "✗ Component loading failed.",
+                        headerStatus: "Navigation bar status: ",
+                        footerStatus: "Footer status: ",
+                        loaded: "Loaded",
+                        notLoaded: "Not loaded",
+                        resourceCheck: "Resource Check",
+                        checkingResources: "Checking resources..."
+                    }
+                };
+                
+                const text = translations[language];
+                
+                // 更新页面文本
+                document.querySelector('.test-header h1').textContent = text.title;
+                document.querySelector('.test-content p:nth-child(1)').textContent = text.description1;
+                document.querySelector('.test-content p:nth-child(2)').textContent = text.description2;
+                document.querySelector('.resource-check h3').textContent = text.resourceCheck;
+                
+                // 检查状态元素的内容
+                const statusElement = document.getElementById('component-status');
+                const headerLoaded = document.querySelector('#common-header') !== null;
+                const footerLoaded = document.querySelector('#common-footer') !== null;
+                
+                if (statusElement.classList.contains('status-success')) {
+                    statusElement.innerHTML = '<p>' + text.success + '</p>';
+                } else if (statusElement.classList.contains('status-error')) {
+                    statusElement.innerHTML = '<p>' + text.failure + '</p>' +
+                        '<p>' + text.headerStatus + (headerLoaded ? text.loaded : text.notLoaded) + '</p>' +
+                        '<p>' + text.footerStatus + (footerLoaded ? text.loaded : text.notLoaded) + '</p>';
+                } else {
+                    statusElement.innerHTML = '<p>' + text.loading + '</p>';
+                }
+                
+                // 重新检查资源
+                checkResources();
+            }
+            
+            // 导出函数供组件加载器使用
+            window.updatePageLanguage = updatePageLanguage;
+        });
+    </script>
+</body>
+</html> 
